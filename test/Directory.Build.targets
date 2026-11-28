@@ -1,0 +1,8 @@
+<Project>
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net452' or '$(TargetFramework)' == 'net461' ">
+        <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
+    </ItemGroup>
+    <ItemGroup Condition=" '$(TargetFramework)' == 'netcoreapp3.1' or '$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0' ">
+        <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.11.0" />
+    </ItemGroup>
+</Project>

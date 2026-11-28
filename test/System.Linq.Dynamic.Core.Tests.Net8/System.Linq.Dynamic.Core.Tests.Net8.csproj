@@ -22,12 +22,12 @@
         <PackageReference Include="NFluent" Version="2.8.0" />
         <PackageReference Include="Moq" Version="4.20.72" />
         <PackageReference Include="FluentAssertions" Version="6.8.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.34" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.34" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
         <PackageReference Include="LinqKit.Microsoft.EntityFrameworkCore" Version="8.1.11" />
         <PackageReference Include="NodaTime" Version="3.3.3" />
-        <PackageReference Include="Testcontainers.MsSql" Version="4.14.0" />
+        <PackageReference Include="Testcontainers.MsSql" Version="4.17.0" />
 
         <ProjectReference Include="..\..\src\Microsoft.EntityFrameworkCore.DynamicLinq.EFCore8\Microsoft.EntityFrameworkCore.DynamicLinq.EFCore8.csproj" />
     </ItemGroup>
