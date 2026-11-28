@@ -35,6 +35,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Z.EntityFramework.Classic" Version="7.2.43" />
+        <PackageReference Include="Z.EntityFramework.Classic" Version="7.2.47" />
     </ItemGroup>
 </Project>
