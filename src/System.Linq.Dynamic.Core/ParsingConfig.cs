@@ -323,7 +323,7 @@ public class ParsingConfig
     /// <summary>
     /// Gets or sets the maximum nesting depth of parenthesized expressions. A <see cref="ParseException"/> is thrown when exceeded.
     ///
-    /// Default value is 256.
+    /// Default value is 128.
     /// </summary>
-    public int MaxExpressionDepth { get; set; } = 256;
+    public int MaxExpressionDepth { get; set; } = 128;
 }
