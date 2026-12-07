@@ -1085,7 +1085,7 @@ public class ExpressionParser
 
         if (++_parenDepth > _parsingConfig.MaxExpressionDepth)
         {
-            throw ParseError(_textParser.CurrentToken.Pos, $"The expression exceeds the maximum nesting depth of {_parsingConfig.MaxExpressionDepth}.");
+            throw ParseError(_textParser.CurrentToken.Pos, Res.MaxExpressionDepthExceeded, _parsingConfig.MaxExpressionDepth);
         }
 
         Expression e;

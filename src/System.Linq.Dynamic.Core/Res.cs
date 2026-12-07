@@ -65,6 +65,7 @@ internal static class Res
     public const string NullPropagationRequiresValidExpression = "The 'np' (null-propagation) function requires the first argument to be a MemberExpression, ParameterExpression or MethodCallExpression";
     public const string OpenBracketExpected = "'[' expected";
     public const string OpenCurlyParenExpected = "'{' expected";
+    public const string MaxExpressionDepthExceeded = "The expression exceeds the maximum nesting depth of {0}.";
     public const string OpenParenExpected = "'(' expected";
     public const string OpenParenOrIdentifierExpected = "'(' or Identifier expected";
     public const string OutKeywordRequiresDiscard = "When using an out variable, a discard '_' is required.";
