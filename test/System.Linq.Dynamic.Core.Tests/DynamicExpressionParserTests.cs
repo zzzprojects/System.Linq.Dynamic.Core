@@ -2420,4 +2420,57 @@ public class DynamicExpressionParserTests
 
         lambda.Body.Should().NotBeNull();
     }
+
+    [Theory]
+    [InlineData("int(int(int(1)))", "int(int(int(int(1))))")]
+    [InlineData("new(new(new(1 as Value) as Value) as Value)", "new(new(new(new(1 as Value) as Value) as Value) as Value)")]
+    [InlineData("true ? true ? true ? 1 : 2 : 3 : 4", "true ? true ? true ? true ? 1 : 2 : 3 : 4 : 5")]
+    [InlineData("\"a\" ?? \"b\" ?? \"c\" ?? \"d\"", "\"a\" ?? \"b\" ?? \"c\" ?? \"d\" ?? \"e\"")]
+    [InlineData("!!!true", "!!!!true")]
+    [InlineData("---1", "----1")]
+    [InlineData("!(!true)", "!(!(true))")]
+    public void DynamicExpressionParser_ParseLambda_MaxExpressionDepth_TracksRecursiveConstructs(string atLimit, string overLimit)
+    {
+        var config = new ParsingConfig { MaxExpressionDepth = 3 };
+
+        DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, atLimit).Body.Should().NotBeNull();
+        Action action = () => DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, overLimit);
+        action.Should().Throw<ParseException>().WithMessage("*maximum nesting depth of 3*");
+    }
+
+    [Fact]
+    public void DynamicExpressionParser_ParseLambda_MaxExpressionDepth_IsRestoredBetweenSiblingExpressions()
+    {
+        var config = new ParsingConfig { MaxExpressionDepth = 2 };
+
+        var lambda = DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, "(!true) == (!false)");
+
+        lambda.Body.Should().NotBeNull();
+    }
+
+    [Fact]
+    public void DynamicExpressionParser_ParseLambda_DefaultMaxExpressionDepth_RejectsDeepExpressions()
+    {
+        var expressions = new[]
+        {
+            new string('(', 2000) + "1" + new string(')', 2000),
+            string.Concat(Enumerable.Repeat("int(", 2000)) + "1" + new string(')', 2000),
+            new string('!', 2000) + "true",
+            string.Concat(Enumerable.Repeat("true ? 1 : ", 2000)) + "1"
+        };
+
+        var exceptions = new Exception?[expressions.Length];
+        var thread = new System.Threading.Thread(() =>
+        {
+            for (var i = 0; i < expressions.Length; i++)
+            {
+                var expression = expressions[i];
+                exceptions[i] = Record.Exception(() => DynamicExpressionParser.ParseLambda(Array.Empty<ParameterExpression>(), null, expression));
+            }
+        }, 1024 * 1024);
+        thread.Start();
+        thread.Join();
+
+        exceptions.Should().OnlyContain(exception => exception is ParseException && exception.Message.Contains("maximum nesting depth of 128"));
+    }
 }

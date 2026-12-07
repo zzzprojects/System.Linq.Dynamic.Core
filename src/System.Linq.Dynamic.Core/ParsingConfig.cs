@@ -321,7 +321,8 @@ public class ParsingConfig
     public bool AllowEqualsAndToStringMethodsOnObject { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum nesting depth of parenthesized expressions. A <see cref="Exceptions.ParseException"/> is thrown when exceeded.
+    /// Gets or sets the maximum expression nesting depth. Nested expressions and unary operators share the limit;
+    /// the top-level expression has depth zero. A <see cref="Exceptions.ParseException"/> is thrown when exceeded.
     ///
     /// Default value is 128.
     /// </summary>
