@@ -2395,4 +2395,29 @@ public class DynamicExpressionParserTests
         public override HashSet<Type> GetCustomTypes() =>
             [.. base.GetCustomTypes(), typeof(Methods), typeof(MethodsItemExtension)];
     }
+
+    [Fact]
+    public void DynamicExpressionParser_ParseLambda_MaxExpressionDepthExceeded_ThrowsParseException()
+    {
+        // Arrange
+        var config = new ParsingConfig { MaxExpressionDepth = 3 };
+        var expression = new string('(', 4) + "1" + new string(')', 4);
+
+        // Act
+        Action action = () => DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, expression);
+
+        // Assert
+        action.Should().Throw<ParseException>().WithMessage("*maximum nesting depth*");
+    }
+
+    [Fact]
+    public void DynamicExpressionParser_ParseLambda_MaxExpressionDepthNotExceeded()
+    {
+        var config = new ParsingConfig { MaxExpressionDepth = 3 };
+        var expression = new string('(', 3) + "1" + new string(')', 3);
+
+        var lambda = DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, expression);
+
+        lambda.Body.Should().NotBeNull();
+    }
 }

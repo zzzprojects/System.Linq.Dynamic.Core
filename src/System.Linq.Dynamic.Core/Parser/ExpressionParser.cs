@@ -31,6 +31,7 @@ public class ExpressionParser
     private const string MethodThenByDescending = nameof(Queryable.ThenByDescending);
 
     private readonly ParsingConfig _parsingConfig;
+    private int _parenDepth;
     private readonly MethodFinder _methodFinder;
     private readonly IKeywordsHelper _keywordsHelper;
     private readonly TextParser _textParser;
@@ -1081,7 +1082,22 @@ public class ExpressionParser
     {
         _textParser.ValidateToken(TokenId.OpenParen, Res.OpenParenExpected);
         _textParser.NextToken();
-        Expression e = ParseConditionalOperator();
+
+        if (++_parenDepth > _parsingConfig.MaxExpressionDepth)
+        {
+            throw ParseError(_textParser.CurrentToken.Pos, $"The expression exceeds the maximum nesting depth of {_parsingConfig.MaxExpressionDepth}.");
+        }
+
+        Expression e;
+        try
+        {
+            e = ParseConditionalOperator();
+        }
+        finally
+        {
+            _parenDepth--;
+        }
+
         _textParser.ValidateToken(TokenId.CloseParen, Res.CloseParenOrOperatorExpected);
         _textParser.NextToken();
         return e;

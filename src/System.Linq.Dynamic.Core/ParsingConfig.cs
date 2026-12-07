@@ -319,4 +319,11 @@ public class ParsingConfig
     /// Default value is <c>false</c>.
     /// </summary>
     public bool AllowEqualsAndToStringMethodsOnObject { get; set; }
+
+    /// <summary>
+    /// Gets or sets the maximum nesting depth of parenthesized expressions. A <see cref="ParseException"/> is thrown when exceeded.
+    ///
+    /// Default value is 256.
+    /// </summary>
+    public int MaxExpressionDepth { get; set; } = 256;
 }
