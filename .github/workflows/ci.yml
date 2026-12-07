@@ -34,7 +34,7 @@ jobs:
       run: |
         dotnet build ./src/System.Linq.Dynamic.Core/System.Linq.Dynamic.Core.csproj -c Release
 
-    - name: Run Tests EFCore net10.0
+    - name: Run Tests EFCore net11.0
       run: |
         dotnet test ./test/System.Linq.Dynamic.Core.Tests/System.Linq.Dynamic.Core.Tests.csproj -c Release -p:CollectCoverage=false
 
@@ -62,7 +62,7 @@ jobs:
 
     - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
-       dotnet-version: '10.0.x'
+       dotnet-version: '11.0.x'
 
     - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
       with:
@@ -94,7 +94,7 @@ jobs:
       run: |
         dotnet build ./src/System.Linq.Dynamic.Core/System.Linq.Dynamic.Core.csproj -c Debug
 
-    - name: Run Tests EFCore .NET 10 (with Coverage)
+    - name: Run Tests EFCore .NET 11 (with Coverage)
       run: |
         dotnet-coverage collect 'dotnet test ./test/System.Linq.Dynamic.Core.Tests/System.Linq.Dynamic.Core.Tests.csproj --configuration Debug' -f xml -o dynamic-coverage-efcore.xml
 
