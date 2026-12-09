@@ -31,6 +31,7 @@ public class ExpressionParser
     private const string MethodThenByDescending = nameof(Queryable.ThenByDescending);
 
     private readonly ParsingConfig _parsingConfig;
+    private int _expressionDepth = -1;
     private readonly MethodFinder _methodFinder;
     private readonly IKeywordsHelper _keywordsHelper;
     private readonly TextParser _textParser;
@@ -255,18 +256,36 @@ public class ExpressionParser
     // ?: operator
     private Expression ParseConditionalOperator()
     {
-        int errorPos = _textParser.CurrentToken.Pos;
-        Expression expr = ParseNullCoalescingOperator();
-        if (_textParser.CurrentToken.Id == TokenId.Question)
+        EnterExpressionDepth();
+        try
         {
-            _textParser.NextToken();
-            Expression expr1 = ParseConditionalOperator();
-            _textParser.ValidateToken(TokenId.Colon, Res.ColonExpected);
-            _textParser.NextToken();
-            Expression expr2 = ParseConditionalOperator();
-            expr = GenerateConditional(expr, expr1, expr2, false, errorPos);
+            int errorPos = _textParser.CurrentToken.Pos;
+            Expression expr = ParseNullCoalescingOperator();
+            if (_textParser.CurrentToken.Id == TokenId.Question)
+            {
+                _textParser.NextToken();
+                Expression expr1 = ParseConditionalOperator();
+                _textParser.ValidateToken(TokenId.Colon, Res.ColonExpected);
+                _textParser.NextToken();
+                Expression expr2 = ParseConditionalOperator();
+                expr = GenerateConditional(expr, expr1, expr2, false, errorPos);
+            }
+            return expr;
         }
-        return expr;
+        finally
+        {
+            _expressionDepth--;
+        }
+    }
+
+    private void EnterExpressionDepth()
+    {
+        if (_expressionDepth >= _parsingConfig.MaxExpressionDepth)
+        {
+            throw ParseError(_textParser.CurrentToken.Pos, Res.MaxExpressionDepthExceeded, _parsingConfig.MaxExpressionDepth);
+        }
+
+        _expressionDepth++;
     }
 
     // ?? (null-coalescing) operator
@@ -898,28 +917,36 @@ public class ExpressionParser
     {
         if (_textParser.CurrentToken.Id == TokenId.Minus || _textParser.CurrentToken.Id == TokenId.Exclamation || TokenIsIdentifier("not"))
         {
-            Token op = _textParser.CurrentToken;
-            _textParser.NextToken();
-            if (op.Id == TokenId.Minus && _textParser.CurrentToken.Id is TokenId.IntegerLiteral or TokenId.RealLiteral)
+            EnterExpressionDepth();
+            try
             {
-                _textParser.CurrentToken.Text = "-" + _textParser.CurrentToken.Text;
-                _textParser.CurrentToken.Pos = op.Pos;
-                return ParsePrimary();
-            }
+                Token op = _textParser.CurrentToken;
+                _textParser.NextToken();
+                if (op.Id == TokenId.Minus && _textParser.CurrentToken.Id is TokenId.IntegerLiteral or TokenId.RealLiteral)
+                {
+                    _textParser.CurrentToken.Text = "-" + _textParser.CurrentToken.Text;
+                    _textParser.CurrentToken.Pos = op.Pos;
+                    return ParsePrimary();
+                }
 
-            Expression expr = ParseUnary();
-            if (op.Id == TokenId.Minus)
-            {
-                CheckAndPromoteOperand(typeof(INegationSignatures), op.Text, ref expr, op.Pos);
-                expr = Expression.Negate(expr);
-            }
-            else
-            {
-                CheckAndPromoteOperand(typeof(INotSignatures), op.Text, ref expr, op.Pos);
-                expr = Expression.Not(expr);
-            }
+                Expression expr = ParseUnary();
+                if (op.Id == TokenId.Minus)
+                {
+                    CheckAndPromoteOperand(typeof(INegationSignatures), op.Text, ref expr, op.Pos);
+                    expr = Expression.Negate(expr);
+                }
+                else
+                {
+                    CheckAndPromoteOperand(typeof(INotSignatures), op.Text, ref expr, op.Pos);
+                    expr = Expression.Not(expr);
+                }
 
-            return expr;
+                return expr;
+            }
+            finally
+            {
+                _expressionDepth--;
+            }
         }
 
         return ParsePrimary();
@@ -1081,6 +1108,7 @@ public class ExpressionParser
     {
         _textParser.ValidateToken(TokenId.OpenParen, Res.OpenParenExpected);
         _textParser.NextToken();
+
         Expression e = ParseConditionalOperator();
         _textParser.ValidateToken(TokenId.CloseParen, Res.CloseParenOrOperatorExpected);
         _textParser.NextToken();

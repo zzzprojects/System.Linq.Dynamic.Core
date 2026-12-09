@@ -319,4 +319,12 @@ public class ParsingConfig
     /// Default value is <c>false</c>.
     /// </summary>
     public bool AllowEqualsAndToStringMethodsOnObject { get; set; }
+
+    /// <summary>
+    /// Gets or sets the maximum expression nesting depth. Nested expressions and unary operators share the limit;
+    /// the top-level expression has depth zero. A <see cref="Exceptions.ParseException"/> is thrown when exceeded.
+    ///
+    /// Default value is 128.
+    /// </summary>
+    public int MaxExpressionDepth { get; set; } = 128;
 }
