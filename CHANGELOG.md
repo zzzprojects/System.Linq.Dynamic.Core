@@ -1,3 +1,8 @@
+# v1.8.1 (13 December 2026)
+- [#998](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/998) - Add .NET 11 with EF Core 11 and upgrade dependencies [feature] contributed by [StefH](https://github.com/StefH)
+- [#1000](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/1000) - Add ParsingConfig.MaxExpressionDepth to prevent StackOverflow on deeply nested parentheses [bug] contributed by [StefH](https://github.com/StefH)
+- [#999](https://github.com/zzzprojects/System.Linq.Dynamic.Core/issues/999) - Uncatchable StackOverflowException from deeply nested parentheses in expression strings [bug]
+
 # v1.8.0 (18 November 2026)
 - [#991](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/991) - Support string to enum conversion using &quot;in-expression&quot; [bug] contributed by [StefH](https://github.com/StefH)
 - [#992](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/992) - Fix Contains on enum [bug] contributed by [StefH](https://github.com/StefH)
