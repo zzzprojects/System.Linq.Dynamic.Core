@@ -1,3 +1,7 @@
+# v1.8.2 (22 December 2026)
+- [#1001](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/1001) - Update Microsoft.EntityFrameworkCore to latest (10.0.16) to fix security issue [security] contributed by [StefH](https://github.com/StefH)
+- [#1002](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/1002) - Fix vulnarabilities in .NET Standard 1.3 and upgrade EF Core 11 to latest [security] contributed by [StefH](https://github.com/StefH)
+
 # v1.8.1 (13 December 2026)
 - [#998](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/998) - Add .NET 11 with EF Core 11 and upgrade dependencies [feature] contributed by [StefH](https://github.com/StefH)
 - [#1000](https://github.com/zzzprojects/System.Linq.Dynamic.Core/pull/1000) - Add ParsingConfig.MaxExpressionDepth to prevent StackOverflow on deeply nested parentheses [bug] contributed by [StefH](https://github.com/StefH)
