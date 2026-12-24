@@ -48,6 +48,76 @@ public partial class ExpressionParserTests
         };
     }
 
+    private class NullableBitwiseItem
+    {
+        public bool? NullableBool { get; set; }
+
+        public byte? NullableByte { get; set; }
+
+        public int? NullableInt { get; set; }
+
+        public long? NullableLong { get; set; }
+
+        public ExampleFlags? NullableFlags { get; set; }
+
+        public int Int { get; set; }
+    }
+
+    public static IEnumerable<object?[]> BitwiseOperatorOnNullableData()
+    {
+        yield return ["NullableInt & 1", 1, null];
+        yield return ["1 & NullableInt", 1, null];
+        yield return ["NullableInt | 8", 11, null];
+        yield return ["NullableInt | Int", 7, null];
+        yield return ["NullableByte | Int", 7, null];
+        yield return ["NullableBool & true", true, null];
+        yield return ["NullableFlags & 1", 1, null];
+
+        // Nullable long should not be converted to an int
+        yield return ["NullableLong | 1", 0x100000003L, null];
+        yield return ["Int | NullableLong", 0x100000006L, null];
+        yield return ["NullableLong & 0x100000000", 0x100000000L, null];
+    }
+
+    [Theory]
+    [MemberData(nameof(BitwiseOperatorOnNullableData))]
+    public void Parse_BitwiseOperator_On_Nullable(string expression, object? expected, object? expectedWhenNull)
+    {
+        // Arrange
+        var items = new[]
+        {
+            new NullableBitwiseItem { NullableBool = true, NullableByte = 3, NullableInt = 3, NullableLong = 0x100000002L, NullableFlags = ExampleFlags.A | ExampleFlags.B, Int = 4 },
+            new NullableBitwiseItem { Int = 4 }
+        };
+
+        // Act
+        var lambda = DynamicExpressionParser.ParseLambda(typeof(NullableBitwiseItem), null, expression);
+        var results = items.Select(item => lambda.Compile().DynamicInvoke(item)).ToArray();
+
+        // Assert
+        results.Should().Equal(expected, expectedWhenNull);
+    }
+
+    [Fact]
+    public void Where_BitwiseOperator_On_Nullable()
+    {
+        // Arrange
+        var items = new[]
+        {
+            new NullableBitwiseItem { NullableInt = 5, NullableFlags = ExampleFlags.A | ExampleFlags.C },
+            new NullableBitwiseItem { NullableInt = 2, NullableFlags = ExampleFlags.B },
+            new NullableBitwiseItem()
+        }.AsQueryable();
+
+        // Act
+        var result1 = items.Where("(NullableInt & 4) == 4").ToArray();
+        var result2 = items.Where("(NullableFlags & @0) == @0", ExampleFlags.C).ToArray();
+
+        // Assert
+        result1.Should().Equal(items.Where(x => (x.NullableInt & 4) == 4));
+        result2.Should().Equal(items.Where(x => (x.NullableFlags & ExampleFlags.C) == ExampleFlags.C));
+    }
+
     [Fact]
     public void Parse_BitwiseOperatorOr_On_2EnumFlags()
     {
