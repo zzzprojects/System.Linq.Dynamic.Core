@@ -285,6 +285,16 @@ public class ExpressionParser
             throw ParseError(_textParser.CurrentToken.Pos, Res.MaxExpressionDepthExceeded, _parsingConfig.MaxExpressionDepth);
         }
 
+#if !NET35
+        try
+        {
+            Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+        }
+        catch (InsufficientExecutionStackException)
+        {
+            throw ParseError(_textParser.CurrentToken.Pos, Res.InsufficientExecutionStack);
+        }
+#endif
         _expressionDepth++;
     }
 

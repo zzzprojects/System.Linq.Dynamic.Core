@@ -2448,8 +2448,10 @@ public class DynamicExpressionParserTests
         lambda.Body.Should().NotBeNull();
     }
 
-    [Fact]
-    public void DynamicExpressionParser_ParseLambda_DefaultMaxExpressionDepth_RejectsDeepExpressions()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(8)]
+    public void DynamicExpressionParser_ParseLambda_DefaultMaxExpressionDepth_RejectsDeepExpressions(int stackSizeMb)
     {
         var expressions = new[]
         {
@@ -2460,17 +2462,35 @@ public class DynamicExpressionParserTests
         };
 
         var exceptions = new Exception?[expressions.Length];
-        var thread = new System.Threading.Thread(() =>
+        var thread = new Threading.Thread(() =>
         {
             for (var i = 0; i < expressions.Length; i++)
             {
                 var expression = expressions[i];
                 exceptions[i] = Record.Exception(() => DynamicExpressionParser.ParseLambda(Array.Empty<ParameterExpression>(), null, expression));
             }
+        }, stackSizeMb * 1024 * 1024);
+        thread.Start();
+        thread.Join();
+
+        exceptions.Should().OnlyContain(exception => exception is ParseException &&
+            (exception.Message.Contains("maximum nesting depth of 128") ||
+             (stackSizeMb == 1 && exception.Message.Contains("available execution stack is insufficient"))));
+    }
+
+    [Fact]
+    public void DynamicExpressionParser_ParseLambda_InsufficientExecutionStack_ThrowsParseException()
+    {
+        var config = new ParsingConfig { MaxExpressionDepth = 10000 };
+        var expression = string.Concat(Enumerable.Repeat("int(", 2000)) + "1" + new string(')', 2000);
+        Exception? exception = null;
+        var thread = new System.Threading.Thread(() =>
+        {
+            exception = Record.Exception(() => DynamicExpressionParser.ParseLambda(config, Array.Empty<ParameterExpression>(), null, expression));
         }, 1024 * 1024);
         thread.Start();
         thread.Join();
 
-        exceptions.Should().OnlyContain(exception => exception is ParseException && exception.Message.Contains("maximum nesting depth of 128"));
+        exception.Should().BeOfType<ParseException>().Which.Message.Should().Contain("available execution stack is insufficient");
     }
 }

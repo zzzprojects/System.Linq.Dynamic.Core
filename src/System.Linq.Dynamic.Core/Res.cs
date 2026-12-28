@@ -39,6 +39,7 @@ internal static class Res
     public const string IncompatibleOperand = "Operator '{0}' incompatible with operand type '{1}'";
     public const string IncompatibleOperands = "Operator '{0}' incompatible with operand types '{1}' and '{2}'";
     public const string IncompatibleTypes = "Types '{0}' and '{1}' are incompatible";
+    public const string InsufficientExecutionStack = "The expression cannot be parsed because the available execution stack is insufficient.";
     public const string InvalidBinaryIntegerLiteral = "Invalid binary integer literal '{0}'";
     public const string InvalidCharacter = "Syntax error '{0}'";
     public const string InvalidCharacterLiteral = "Character literal must contain exactly one character";
