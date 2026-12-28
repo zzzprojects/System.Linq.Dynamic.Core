@@ -117,6 +117,45 @@ public partial class ExpressionParserTests
         result2.Should().Equal(items.Where(x => (x.NullableFlags & ExampleFlags.C) == ExampleFlags.C));
     }
 
+    [Theory]
+    [InlineData(typeof(int?), "it > 2.5", true, false)]
+    [InlineData(typeof(int?), "2.5 < it", true, false)]
+    [InlineData(typeof(int?), "it == 3.0", true, false)]
+    [InlineData(typeof(int?), "it * 1.5", 4.5, null)]
+    [InlineData(typeof(int?), "1.5 - it", -1.5, null)]
+    [InlineData(typeof(byte?), "it + 0.5", 3.5, null)]
+    [InlineData(typeof(uint?), "it + 0.5", 3.5, null)]
+    [InlineData(typeof(long?), "it / 2.0", 1.5, null)]
+    public void Parse_NullableInteger_And_RealLiteral(Type type, string expression, object expected, object? expectedWhenNull)
+    {
+        // Arrange
+        var value = Convert.ChangeType(3, Nullable.GetUnderlyingType(type)!);
+
+        // Act
+        var lambda = DynamicExpressionParser.ParseLambda(type, null, expression).Compile();
+        var result = lambda.DynamicInvoke(value);
+        var resultWhenNull = lambda.DynamicInvoke([null]);
+
+        // Assert
+        result.Should().Be(expected);
+        resultWhenNull.Should().Be(expectedWhenNull);
+    }
+
+    [Fact]
+    public void Where_NullableInteger_And_Double()
+    {
+        // Arrange
+        var items = new int?[] { 4, 5, null }.AsQueryable();
+
+        // Act
+        var result1 = items.Where("it >= 4.5").ToArray();
+        var result2 = items.Where("it >= @0", 4.5).ToArray();
+
+        // Assert
+        result1.Should().Equal(5);
+        result2.Should().Equal(5);
+    }
+
     [Fact]
     public void Parse_BitwiseOperatorOr_On_2EnumFlags()
     {

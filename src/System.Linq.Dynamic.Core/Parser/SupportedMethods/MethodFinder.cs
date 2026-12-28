@@ -406,6 +406,19 @@ internal class MethodFinder
             return CompareConversionType.Second;
         }
 
+        // Prefer the conversion which only changes the nullability: double -> double? is better than double -> decimal?
+        var sourceType = TypeHelper.GetNonNullableType(source);
+        var firstIsSameType = TypeHelper.GetNonNullableType(first) == sourceType;
+        var secondIsSameType = TypeHelper.GetNonNullableType(second) == sourceType;
+        if (firstIsSameType && !secondIsSameType)
+        {
+            return CompareConversionType.First;
+        }
+        if (secondIsSameType && !firstIsSameType)
+        {
+            return CompareConversionType.Second;
+        }
+
         return CompareConversionType.Both;
     }
 
