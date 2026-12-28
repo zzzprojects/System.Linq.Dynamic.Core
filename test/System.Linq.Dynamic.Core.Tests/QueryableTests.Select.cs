@@ -9,6 +9,8 @@ using Linq.PropertyTranslator.Core;
 using QueryInterceptor.Core;
 using Xunit;
 using Newtonsoft.Json.Linq;
+using System.Linq.Dynamic.Core.Tests.TestHelpers;
+
 #if AspNetCoreIdentity
 using Microsoft.AspNetCore.Identity;
 #else
@@ -496,11 +498,7 @@ namespace System.Linq.Dynamic.Core.Tests
             result.Should().Be("System.Int32[].Select(it => (it * it))");
         }
 
-#if NET461 || NET5_0 || NET6_0 || NET7_0 || NET8_0 || NET9_0 || NET10_0
-        [Fact(Skip = "Fails sometimes in GitHub CI build")]
-#else
-        [Fact]
-#endif
+        [SkipIfGitHubActionsFact]
         public void Select_Dynamic_JObject_With_Array_Should_Use_Correct_Indexer()
         {
             // Arrange

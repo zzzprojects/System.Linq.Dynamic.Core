@@ -323,6 +323,8 @@ public class ParsingConfig
     /// <summary>
     /// Gets or sets the maximum expression nesting depth. Nested expressions and unary operators share the limit;
     /// the top-level expression has depth zero. A <see cref="Exceptions.ParseException"/> is thrown when exceeded.
+    /// Except on .NET Framework 3.5, parsing also throws a <see cref="Exceptions.ParseException"/> when the
+    /// available execution stack is insufficient, which can occur before reaching this limit.
     ///
     /// Default value is 128.
     /// </summary>
