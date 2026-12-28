@@ -13,6 +13,10 @@ internal class ExpressionHelper : IExpressionHelper
 {
     private static readonly MethodInfo _containsMethod = typeof(string).GetMethod(nameof(string.Contains), new[] { typeof(string) })!;
     private static readonly Expression _nullExpression = Expression.Constant(null);
+
+    // Ordered from biggest to smallest
+    private static readonly Type[] _numericTypesForBinaryOperator = [typeof(ulong), typeof(long), typeof(uint), typeof(int), typeof(ushort), typeof(short), typeof(byte)];
+
     private readonly IConstantExpressionWrapper _constantExpressionWrapper = new ConstantExpressionWrapper();
     private readonly ParsingConfig _parsingConfig;
 
@@ -81,41 +85,23 @@ internal class ExpressionHelper : IExpressionHelper
             return true;
         }
 
-        if (left.Type == typeof(ulong) || right.Type == typeof(ulong))
+        var leftType = TypeHelper.GetNonNullableType(left.Type);
+        var rightType = TypeHelper.GetNonNullableType(right.Type);
+
+        var commonType = leftType == rightType ? leftType : _numericTypesForBinaryOperator.FirstOrDefault(type => type == leftType || type == rightType);
+        if (commonType == null)
         {
-            right = right.Type != typeof(ulong) ? Expression.Convert(right, typeof(ulong)) : right;
-            left = left.Type != typeof(ulong) ? Expression.Convert(left, typeof(ulong)) : left;
+            return false;
         }
-        else if (left.Type == typeof(long) || right.Type == typeof(long))
+
+        // If one of the operands is nullable, use the lifted operator (null & 1 is null), just like C# does.
+        if (TypeHelper.IsNullableType(left.Type) || TypeHelper.IsNullableType(right.Type))
         {
-            right = right.Type != typeof(long) ? Expression.Convert(right, typeof(long)) : right;
-            left = left.Type != typeof(long) ? Expression.Convert(left, typeof(long)) : left;
+            commonType = TypeHelper.ToNullableType(commonType);
         }
-        else if (left.Type == typeof(uint) || right.Type == typeof(uint))
-        {
-            right = right.Type != typeof(uint) ? Expression.Convert(right, typeof(uint)) : right;
-            left = left.Type != typeof(uint) ? Expression.Convert(left, typeof(uint)) : left;
-        }
-        else if (left.Type == typeof(int) || right.Type == typeof(int))
-        {
-            right = right.Type != typeof(int) ? Expression.Convert(right, typeof(int)) : right;
-            left = left.Type != typeof(int) ? Expression.Convert(left, typeof(int)) : left;
-        }
-        else if (left.Type == typeof(ushort) || right.Type == typeof(ushort))
-        {
-            right = right.Type != typeof(ushort) ? Expression.Convert(right, typeof(ushort)) : right;
-            left = left.Type != typeof(ushort) ? Expression.Convert(left, typeof(ushort)) : left;
-        }
-        else if (left.Type == typeof(short) || right.Type == typeof(short))
-        {
-            right = right.Type != typeof(short) ? Expression.Convert(right, typeof(short)) : right;
-            left = left.Type != typeof(short) ? Expression.Convert(left, typeof(short)) : left;
-        }
-        else if (left.Type == typeof(byte) || right.Type == typeof(byte))
-        {
-            right = right.Type != typeof(byte) ? Expression.Convert(right, typeof(byte)) : right;
-            left = left.Type != typeof(byte) ? Expression.Convert(left, typeof(byte)) : left;
-        }
+
+        left = left.Type != commonType ? Expression.Convert(left, commonType) : left;
+        right = right.Type != commonType ? Expression.Convert(right, commonType) : right;
 
         return false;
     }
