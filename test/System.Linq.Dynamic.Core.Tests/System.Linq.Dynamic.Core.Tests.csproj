@@ -31,4 +31,8 @@
 
         <ProjectReference Include="..\..\src\Microsoft.EntityFrameworkCore.DynamicLinq.EFCore11\Microsoft.EntityFrameworkCore.DynamicLinq.EFCore11.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Update="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    </ItemGroup>
 </Project>

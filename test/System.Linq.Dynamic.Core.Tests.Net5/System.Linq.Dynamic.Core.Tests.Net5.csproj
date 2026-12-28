@@ -41,6 +41,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.11.0" />
+        <PackageReference Update="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     </ItemGroup>
 </Project>
