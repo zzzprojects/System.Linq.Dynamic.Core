@@ -1,9 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.CustomTypeProviders;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Entities;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests
@@ -24,7 +23,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var oftypeDynamic = qry.OfType(typeof(Worker)).ToDynamicArray();
 
             // Assert
-            Check.That(oftypeDynamic.Length).Equals(oftype.Length);
+            oftypeDynamic.Length.Should().Be(oftype.Length);
         }
 
         [Fact]
@@ -41,7 +40,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var oftypeDynamic = qry.OfType(typeof(Worker).FullName).ToDynamicArray();
 
             // Assert
-            Check.That(oftypeDynamic.Length).Equals(oftype.Length);
+            oftypeDynamic.Length.Should().Be(oftype.Length);
         }
 
         [Fact]
@@ -64,7 +63,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var oftypeDynamic = qry.Select("Employees.OfType(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\").Where(Name == \"e\")").ToDynamicArray();
 
             // Assert
-            Check.That(oftypeDynamic.Length).Equals(oftype.Length);
+            oftypeDynamic.Length.Should().Be(oftype.Length);
         }
 
         [Theory]
@@ -94,7 +93,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var oftypeDynamic = qry.Select(parsingConfig, "Employees.OfType(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\").Where(Name == \"e\")").ToDynamicArray();
 
             // Assert
-            Check.That(oftypeDynamic.Length).Equals(oftype.Length);
+            oftypeDynamic.Length.Should().Be(oftype.Length);
         }
 
         internal class Base { }
@@ -162,7 +161,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var oftypeDynamic = qry.Select("Employees.OfType(@0).Where(Name == \"e\")", typeof(Worker)).ToDynamicArray();
 
             // Assert
-            Check.That(oftypeDynamic.Length).Equals(oftype.Length);
+            oftypeDynamic.Length.Should().Be(oftype.Length);
         }
 
         [Fact]
@@ -179,7 +178,7 @@ namespace System.Linq.Dynamic.Core.Tests
             int countOfTypeDynamic = qry.Count("is(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\")");
 
             // Assert
-            Check.That(countOfTypeDynamic).Equals(countOfType);
+            countOfTypeDynamic.Should().Be(countOfType);
         }
 
         [Fact]
@@ -201,7 +200,7 @@ namespace System.Linq.Dynamic.Core.Tests
             int countOfTypeDynamic = qry.Count(config, "is(\"Worker\")");
 
             // Assert
-            Check.That(countOfTypeDynamic).Equals(countOfType);
+            countOfTypeDynamic.Should().Be(countOfType);
         }
 
         [Fact]
@@ -218,7 +217,7 @@ namespace System.Linq.Dynamic.Core.Tests
             int countOfTypeDynamic = qry.Count("is(@0)", typeof(Worker));
 
             // Assert
-            Check.That(countOfTypeDynamic).Equals(countOfType);
+            countOfTypeDynamic.Should().Be(countOfType);
         }
 
         [Fact]
@@ -234,7 +233,7 @@ namespace System.Linq.Dynamic.Core.Tests
             int countAsDynamic = qry.Count("As(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\") != null");
 
             // Assert
-            Check.That(countAsDynamic).Equals(1);
+            countAsDynamic.Should().Be(1);
         }
 
         [Fact]
@@ -250,7 +249,7 @@ namespace System.Linq.Dynamic.Core.Tests
             int countAsDynamic = qry.Count("As(@0) != null", typeof(Worker));
 
             // Assert
-            Check.That(countAsDynamic).Equals(1);
+            countAsDynamic.Should().Be(1);
         }
 
         [Fact]
@@ -411,7 +410,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Cast(typeof(Worker)).ToDynamicArray();
 
             // Assert
-            Check.That(castDynamic.Length).Equals(cast.Length);
+            castDynamic.Length.Should().Be(cast.Length);
         }
 
         [Fact]
@@ -428,7 +427,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Cast(typeof(Worker).FullName).ToDynamicArray();
 
             // Assert
-            Check.That(castDynamic.Length).Equals(cast.Length);
+            castDynamic.Length.Should().Be(cast.Length);
         }
 
         [Fact]
@@ -451,7 +450,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("Employees.Cast(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\").Where(Name == \"e\")").ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -474,7 +473,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("Employees.Cast(@0).Where(Name == \"e\")", typeof(Worker)).ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -537,7 +536,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("Cast(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\")").ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -555,7 +554,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("iif(Is(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\"), Cast(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\").Other, \"-\")").ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -573,7 +572,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("iif(Is(Employee, \"System.Linq.Dynamic.Core.Tests.Entities.Worker\"), Cast(Employee, \"System.Linq.Dynamic.Core.Tests.Entities.Worker\").Other, \"-\")").ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -590,7 +589,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var castDynamic = qry.Select("Cast(@0)", typeof(Worker)).ToDynamicArray();
 
             // Assert
-            Check.That(cast.Length).Equals(castDynamic.Length);
+            cast.Length.Should().Be(castDynamic.Length);
         }
 
         [Fact]
@@ -606,7 +605,7 @@ namespace System.Linq.Dynamic.Core.Tests
             Action castDynamic = () => qry.Select("Cast(\"System.Linq.Dynamic.Core.Tests.Entities.Worker\")").ToDynamicArray();
 
             // Assert
-            Check.ThatCode(castDynamic).Throws<Exception>();
+            castDynamic.Should().Throw<Exception>();
         }
 
         [Fact]

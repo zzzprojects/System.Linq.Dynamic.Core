@@ -1,8 +1,8 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Parser;
 using System.Linq.Expressions;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests.Parser
 {
     public class ParameterExpressionHelperTests
@@ -111,7 +111,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var parsedExpression = sut.Parse(null).ToString();
 
             // Assert
-            Check.That(parsedExpression).Matches(expectedResult);
+            parsedExpression.Should().MatchRegex(expectedResult);
         }
 
         [Theory]
@@ -138,7 +138,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             bool result = input.IsNullOrWhiteSpace();
 
             // Assert
-            Check.That(result).IsEqualTo(expectedResult);
+            result.Should().Be(expectedResult);
         }
 
         [Fact]
@@ -148,7 +148,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             string result = ParameterExpressionHelper.GenerateRandomWord();
 
             // Assert
-            Check.That(result).Matches(@"[a-z]{16}");
+            result.Should().MatchRegex(@"[a-z]{16}");
         }
     }
 }

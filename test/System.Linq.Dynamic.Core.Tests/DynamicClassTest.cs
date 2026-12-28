@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq.Dynamic.Core.Tests.TestHelpers;
 using FluentAssertions;
@@ -294,7 +294,7 @@ public class DynamicClassTest
         var isValid = query.Any("firstName eq \"firstValue\"");
 
         // Assert
-        isValid.Should().BeFalse(); // This should actually be true, but fails. For solution see Issue593_Solution1 and Issue593_Solution2.
+        isValid.Should().BeFalse(); // This should actually be true, but fails. For solution see Issue593_Solution1 and Issue593_Solution2.;
     }
 
     [SkipIfGitHubActionsFact]

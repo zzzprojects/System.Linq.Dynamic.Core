@@ -11,7 +11,6 @@ using System.Linq.Expressions;
 using System.Reflection;
 using FluentAssertions;
 using Moq;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests;
@@ -345,7 +344,7 @@ public class DynamicExpressionParserTests
         ConstantExpression constantExpression = (ConstantExpression)((BinaryExpression)expression.Body).Right;
         var value = constantExpression.Value;
 
-        Check.That(value).IsEqualTo("x");
+        value.Should().Be("x");
     }
 
     [Fact]
@@ -364,7 +363,7 @@ public class DynamicExpressionParserTests
         ConstantExpression constantExpression = (ConstantExpression)((BinaryExpression)expression.Body).Right;
         var value = constantExpression.Value;
 
-        Check.That(value).IsEqualTo(new DateTime(2022, 3, 2));
+        value.Should().Be(new DateTime(2022, 3, 2));
     }
 
     [Fact]
@@ -389,7 +388,7 @@ public class DynamicExpressionParserTests
         PropertyInfo propertyInfo = wrappedObj.GetType().GetProperty("Value", BindingFlags.Instance | BindingFlags.Public)!;
         var value = propertyInfo.GetValue(wrappedObj);
 
-        Check.That(value).IsEqualTo(42);
+        value.Should().Be(42);
     }
 
     [Fact(Skip = "Issue 645")]
@@ -414,7 +413,7 @@ public class DynamicExpressionParserTests
         PropertyInfo propertyInfo = wrappedObj!.GetType().GetProperty("Value", BindingFlags.Instance | BindingFlags.Public);
         object value = propertyInfo!.GetValue(wrappedObj);
 
-        Check.That(value).IsEqualTo(new DateTime(2022, 11, 16));
+        value.Should().Be(new DateTime(2022, 11, 16));
     }
 
     [Theory]
@@ -469,9 +468,9 @@ public class DynamicExpressionParserTests
         var expected = qry.Where(gg => gg.SnowflakeId == new SnowflakeId(expectedX)).ToList();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Count);
-        Check.That(result.ToArray()[0]).Equals(expected[0]);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Count);
+        ((object)result.ToArray()[0]).Should().BeEquivalentTo((object)expected[0], options => options.ExcludingMissingMembers());
     }
 
     // #626
@@ -518,9 +517,9 @@ public class DynamicExpressionParserTests
         var expected = qry.OrderBy(gg => gg.Income).ToList();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Count);
-        Check.That(result.ToArray()[0]).Equals(expected[0]);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Count);
+        ((object)result.ToArray()[0]).Should().BeEquivalentTo((object)expected[0], options => options.ExcludingMissingMembers());
     }
 
     [Fact]
@@ -547,9 +546,9 @@ public class DynamicExpressionParserTests
             .ToArray();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Length);
-        Check.That(result.ToArray()[0]).Equals(expected[0]);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Length);
+        ((object)result.ToArray()[0]).Should().BeEquivalentTo((object)expected[0], options => options.ExcludingMissingMembers());
     }
 
     [Fact]
@@ -571,9 +570,9 @@ public class DynamicExpressionParserTests
             .ToArray();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Length);
-        Check.That(result.ToArray()[0]).Equals(expected[0]);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Length);
+        ((object)result.ToArray()[0]).Should().BeEquivalentTo((object)expected[0], options => options.ExcludingMissingMembers());
     }
 
     [Fact]
@@ -606,9 +605,9 @@ public class DynamicExpressionParserTests
             .Cast<dynamic>().ToArray();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Length);
-        Check.That(result.ToArray()[0]).Equals(expected[0]);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Length);
+        ((object)result.ToArray()[0]).Should().BeEquivalentTo((object)expected[0], options => options.ExcludingMissingMembers());
     }
 
     [Fact]
@@ -701,7 +700,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(invokersMerge.ToArray());
 
         // Assert
-        Check.That(result).Equals(42);
+        result.Should().Be(42);
     }
 
     [Fact]
@@ -728,7 +727,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(invokersMerge.ToArray());
 
         // Assert
-        Check.That(result).Equals(4);
+        result.Should().Be(4);
     }
 
     [Fact]
@@ -755,7 +754,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(invokersMerge.ToArray());
 
         // Assert
-        Check.That(result).Equals("3-1");
+        result.Should().Be("3-1");
     }
 
     [Fact]
@@ -809,9 +808,8 @@ public class DynamicExpressionParserTests
         };
 
         // Act and Assert
-        Check.ThatCode(() => DynamicExpressionParser.ParseLambda(parameters, typeof(bool), "it == 42"))
-            .Throws<ParseException>()
-            .WithMessage("The identifier 'x' was defined more than once");
+        Action act = () => DynamicExpressionParser.ParseLambda(parameters, typeof(bool), "it == 42");
+        act.Should().Throw<ParseException>().WithMessage("The identifier 'x' was defined more than once");
     }
 
     [Fact]
@@ -825,7 +823,7 @@ public class DynamicExpressionParserTests
         var result = @delegate.DynamicInvoke() as int?;
 
         // Assert
-        Check.That(result).Equals(3);
+        result.Should().Be(3);
     }
 
     [Fact]
@@ -1271,7 +1269,7 @@ public class DynamicExpressionParserTests
         var result = (int?)del.DynamicInvoke(context);
 
         // Assert
-        Check.That(result).IsEqualTo(10);
+        result.Should().Be(10);
     }
 
     [Fact]
@@ -1287,7 +1285,7 @@ public class DynamicExpressionParserTests
         var result = (int?)del.DynamicInvoke(context);
 
         // Assert
-        Check.That(result).IsEqualTo(10);
+        result.Should().Be(10);
     }
 
     [Fact]
@@ -1303,7 +1301,7 @@ public class DynamicExpressionParserTests
         var result = (int?)del.DynamicInvoke(context);
 
         // Assert
-        Check.That(result).IsEqualTo(10);
+        result.Should().Be(10);
     }
 
     [Fact]
@@ -1349,7 +1347,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(string.Empty);
 
         // Assert
-        Check.That(result).IsEqualTo(originalTrueValue);
+        result.Should().Be(originalTrueValue);
     }
 
     [Fact]
@@ -1835,7 +1833,7 @@ public class DynamicExpressionParserTests
         var result = expression.ToString();
 
         // Assert
-        Check.That(result).Contains(expected);
+        result.Should().Contain(expected);
     }
 
     [Theory]
@@ -1854,7 +1852,7 @@ public class DynamicExpressionParserTests
         var result = expression.ToString();
 
         // Assert
-        Check.That(result).Matches(expected);
+        result.Should().MatchRegex(expected);
     }
 
     [Theory]
@@ -1871,7 +1869,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(testValue) as bool?;
 
         // Assert
-        Check.That(result).IsEqualTo(expectedResult);
+        result.Should().Be(expectedResult);
     }
 
     // #799
@@ -1891,7 +1889,7 @@ public class DynamicExpressionParserTests
         var result = del.DynamicInvoke(new User { UserName = "testinG", Income = 10 }) as bool?;
 
         // Assert
-        Check.That(result).IsEqualTo(true);
+        result.Should().Be(true);
     }
 
     // #803
@@ -2143,9 +2141,9 @@ public class DynamicExpressionParserTests
         var expected = testList.Where(x => new[] { "User4", "User2" }.Contains(x.UserName)).ToList();
 
         // Assert
-        Check.That(result).IsNotNull();
-        Check.That(result).HasSize(expected.Count);
-        Check.That(result).Equals(expected);
+        result.Should().NotBeNull();
+        result.Should().HaveCount(expected.Count);
+        result.Should().Equal(expected);
     }
 
     [Fact]

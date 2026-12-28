@@ -1,8 +1,8 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Parser;
 using System.Linq.Expressions;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests.Parser
 {
     public class ConstantExpressionWrapperTests
@@ -36,14 +36,14 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             _constantExpressionWrapper.Wrap(ref expression);
 
             // Verify
-            Check.That(expression).IsNotNull();
+            expression.Should().NotBeNull();
 
             ConstantExpression constantExpression = (expression as MemberExpression).Expression as ConstantExpression;
             dynamic wrappedObj = constantExpression.Value;
 
             T value = wrappedObj.Value;
 
-            Check.That(value).IsEqualTo(test);
+            value.Should().Be(test);
         }
 
         [Fact]
@@ -57,14 +57,14 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             _constantExpressionWrapper.Wrap(ref expression);
 
             // Verify
-            Check.That(expression).IsNotNull();
+            expression.Should().NotBeNull();
 
             ConstantExpression constantExpression = (expression as MemberExpression).Expression as ConstantExpression;
             dynamic wrappedObj = constantExpression.Value;
 
             string value = wrappedObj.Value;
 
-            Check.That(value).IsEqualTo(test);
+            value.Should().Be(test);
         }
 
         [Fact]
@@ -78,14 +78,14 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             _constantExpressionWrapper.Wrap(ref expression);
 
             // Verify
-            Check.That(expression).IsNotNull();
+            expression.Should().NotBeNull();
 
             var constantExpression = (expression as MemberExpression).Expression as ConstantExpression;
             dynamic wrappedObj = constantExpression.Value;
 
             DateTime value = wrappedObj.Value;
 
-            Check.That(value).IsEqualTo(test);
+            value.Should().Be(test);
         }
     }
 }

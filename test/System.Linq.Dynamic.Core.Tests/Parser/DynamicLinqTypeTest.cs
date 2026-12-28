@@ -1,6 +1,5 @@
-﻿using System.Linq.Dynamic.Core.CustomTypeProviders;
+using System.Linq.Dynamic.Core.CustomTypeProviders;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests.Parser
@@ -83,7 +82,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result).IsNull();
+            result.Should().BeNull();
         }
 
         [Fact]
@@ -94,7 +93,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result).IsNull();
+            result.Should().BeNull();
         }
 
         [Fact]
@@ -105,9 +104,9 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result.Length).Equals(2);
-            Check.That(result[0]).Equals("a");
-            Check.That(result[1]).Equals("b");
+            result.Length.Should().Be(2);
+            result[0].Should().Be("a");
+            result[1].Should().Be("b");
         }
 
         [Fact]
@@ -118,8 +117,8 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result.Length).Equals(1);
-            Check.That(result[0]).Equals("a");
+            result.Length.Should().Be(1);
+            result[0].Should().Be("a");
         }
 
         [Fact]
@@ -130,7 +129,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result).IsNull();
+            result.Should().BeNull();
         }
 
         [Fact]
@@ -141,9 +140,9 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result.Length).Equals(2);
-            Check.That(result[0]).Equals("a");
-            Check.That(result[1]).Equals("b");
+            result.Length.Should().Be(2);
+            result[0].Should().Be("a");
+            result[1].Should().Be("b");
         }
 
         [Fact]
@@ -154,8 +153,8 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var del = expression.Compile();
             var result = (string[])del.DynamicInvoke();
 
-            Check.That(result.Length).Equals(1);
-            Check.That(result[0]).Equals("a");
+            result.Length.Should().Be(1);
+            result[0].Should().Be("a");
         }
 
         [Fact]
@@ -164,10 +163,10 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var list = new[] { new EntityValue { }, new EntityValue { Values = new[] { "a", "b" } } }.AsQueryable();
             var result = list.Select("Utils.ConvertToArray(Values)").ToDynamicList<string[]>();
 
-            Check.That(result.Count).Equals(2);
-            Check.That(result[0]).IsNull();
-            Check.That(result[1][0]).Equals("a");
-            Check.That(result[1][1]).Equals("b");
+            result.Count.Should().Be(2);
+            result[0].Should().BeNull();
+            result[1][0].Should().Be("a");
+            result[1][1].Should().Be("b");
         }
 
         [Fact]
@@ -194,9 +193,9 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var list = new[] { new EntityValue { ValueInt = 1 }, new EntityValue { ValueInt = 2 } }.AsQueryable();
             var result = list.Select("ValueInt.IncrementMe()").ToDynamicList<int>();
 
-            Check.That(result.Count).Equals(2);
-            Check.That(result[0]).Equals(2);
-            Check.That(result[1]).Equals(3);
+            result.Count.Should().Be(2);
+            result[0].Should().Be(2);
+            result[1].Should().Be(3);
         }
 
         [Fact]
@@ -205,9 +204,9 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var list = new[] { new EntityValue { ValueInt = 1 }, new EntityValue { ValueInt = 2 } }.AsQueryable();
             var result = list.Select("ValueInt.IncrementMe(5)").ToDynamicList<int>();
 
-            Check.That(result.Count).Equals(2);
-            Check.That(result[0]).Equals(6);
-            Check.That(result[1]).Equals(7);
+            result.Count.Should().Be(2);
+            result[0].Should().Be(6);
+            result[1].Should().Be(7);
         }
 
         [Fact]

@@ -1,4 +1,4 @@
-﻿namespace System.Linq.Dynamic.Core.Tests.Helpers.Models
+namespace System.Linq.Dynamic.Core.Tests.Helpers.Models
 {
     public class UserProfileDetails
     {

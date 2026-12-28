@@ -1,4 +1,4 @@
-﻿using System.Linq.Dynamic.Core.CustomTypeProviders;
+using System.Linq.Dynamic.Core.CustomTypeProviders;
 
 namespace System.Linq.Dynamic.Core.Tests.Helpers
 {

@@ -1,7 +1,7 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public partial class QueryableTests
@@ -21,7 +21,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDefault = (Enumerable.Empty<User>().AsQueryable() as IQueryable).FirstOrDefault();
 
             // Assert
-            Check.That(result).Equals(expected);
+            ((object)result).Should().Be((object)expected);
             Assert.Null(expectedDefault);
             Assert.Null(resultDefault);
         }
@@ -38,7 +38,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.FirstOrDefault("Income > 1000");
 
             // Assert
-            Check.That(result).Equals(expected);
+            ((object)result).Should().Be((object)expected);
         }
 
         [Fact]
@@ -55,7 +55,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.FirstOrDefault("Income > @0", value);
 
             // Assert
-            Check.That(result).Equals(expected);
+            ((object)result).Should().Be((object)expected);
         }
 
         [Fact]
@@ -70,7 +70,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = testListQry.OrderBy("Roles.FirstOrDefault().Name").Select("Id");
 
             // Assert
-            Check.That(result.ToDynamicArray().Cast<Guid>()).ContainsExactly(realResult);
+            result.ToDynamicArray().Cast<Guid>().Should().Equal(realResult);
         }
     }
 }

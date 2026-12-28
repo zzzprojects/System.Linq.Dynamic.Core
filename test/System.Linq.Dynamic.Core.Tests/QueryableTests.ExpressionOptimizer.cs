@@ -1,7 +1,7 @@
-﻿using System.Linq.Dynamic.Core.Tests.Helpers.Models;
-using NFluent;
+using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public partial class QueryableTests
@@ -18,7 +18,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = testListQry.Select<User>("it").ToArray();
 
             //Assert
-            Check.That(result).IsNotNull();
+            result.Should().NotBeNull();
 
             ExtensibilityPoint.QueryOptimizer = x => x;
         }

@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using System.Linq.Dynamic.Core.TypeConverters;
 using Xunit;
 

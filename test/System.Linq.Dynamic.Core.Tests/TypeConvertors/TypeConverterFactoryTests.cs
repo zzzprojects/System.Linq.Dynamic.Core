@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq.Dynamic.Core.TypeConverters;

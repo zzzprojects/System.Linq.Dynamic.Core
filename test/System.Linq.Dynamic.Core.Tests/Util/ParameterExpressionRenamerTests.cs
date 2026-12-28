@@ -1,8 +1,8 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Util;
 using System.Linq.Expressions;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests.Util
 {
     public class ParameterExpressionRenamerTests
@@ -19,8 +19,8 @@ namespace System.Linq.Dynamic.Core.Tests.Util
             string result = sut.Rename(expression, out ParameterExpression parameterExpression).ToString();
 
             // Assert
-            Check.That(result).IsEqualTo(resultString);
-            Check.That(parameterExpression.Name).IsEqualTo(newName);
+            result.Should().Be(resultString);
+            parameterExpression.Name.Should().Be(newName);
         }
 
         [Theory]
@@ -36,8 +36,8 @@ namespace System.Linq.Dynamic.Core.Tests.Util
             string result = sut.Rename(expression, out ParameterExpression parameterExpression).ToString();
 
             // Assert
-            Check.That(result).IsEqualTo(resultString);
-            Check.That(parameterExpression.Name).IsEqualTo(newName);
+            result.Should().Be(resultString);
+            parameterExpression.Name.Should().Be(newName);
         }
 
         [Fact]
@@ -51,8 +51,8 @@ namespace System.Linq.Dynamic.Core.Tests.Util
             string result = sut.Rename(expression, out ParameterExpression parameterExpression).ToString();
 
             // Assert
-            Check.That(result).IsEqualTo("(1 + 2)");
-            Check.That(parameterExpression).IsNull();
+            result.Should().Be("(1 + 2)");
+            parameterExpression.Should().BeNull();
         }
     }
 }

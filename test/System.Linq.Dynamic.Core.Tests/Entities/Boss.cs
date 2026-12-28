@@ -1,4 +1,4 @@
-﻿namespace System.Linq.Dynamic.Core.Tests.Entities
+namespace System.Linq.Dynamic.Core.Tests.Entities
 {
     public class Boss : BaseEmployee
     {

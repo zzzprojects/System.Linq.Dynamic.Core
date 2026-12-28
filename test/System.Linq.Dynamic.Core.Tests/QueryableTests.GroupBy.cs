@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using NFluent;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using System.Reflection;
@@ -101,7 +100,7 @@ public partial class QueryableTests
         PropertyInfo[] properties = result.ElementType.GetTypeInfo().GetProperties();
         PropertyInfo[] propertiesDynamic = resultDynamic.ElementType.GetTypeInfo().GetProperties();
 
-        Check.That(propertiesDynamic.Length).IsStrictlyGreaterThan(properties.Length);
+        propertiesDynamic.Length.Should().BeGreaterThan(properties.Length);
     }
 
     [Fact]

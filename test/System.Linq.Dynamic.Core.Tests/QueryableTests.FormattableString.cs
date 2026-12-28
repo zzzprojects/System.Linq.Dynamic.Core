@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests
@@ -158,7 +157,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.FirstOrDefaultInterpolated($"Income > {value}");
 
             // Assert
-            Check.That(result).Equals(expected);
+            ((object)result).Should().Be((object)expected);
         }
 
         [Fact]
@@ -175,7 +174,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.FirstOrDefaultInterpolated($"Income > {value}");
 
             // Assert
-            Check.That(result).Equals(expected);
+            ((object)result).Should().Be((object)expected);
         }
 
         [Fact]

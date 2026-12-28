@@ -1,8 +1,8 @@
-﻿using System.Linq.Dynamic.Core.Exceptions;
+using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
-using NFluent;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public class OperatorTests
@@ -19,7 +19,8 @@ namespace System.Linq.Dynamic.Core.Tests
             }.AsQueryable();
 
             // Act
-            Check.ThatCode(() => users.Select("Profile?.Age")).Throws<NotSupportedException>();
+            Action act = () => users.Select("Profile?.Age");
+            act.Should().Throw<NotSupportedException>();
         }
 
         [Fact]

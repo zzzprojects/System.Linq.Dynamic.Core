@@ -1,4 +1,4 @@
-﻿namespace System.Linq.Dynamic.Core.Tests
+namespace System.Linq.Dynamic.Core.Tests
 {
     public partial class QueryableTests
     {

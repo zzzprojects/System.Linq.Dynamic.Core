@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq.Dynamic.Core.Exceptions;
@@ -47,7 +47,7 @@ public partial class QueryableTests
         string expression = qry.Where(var1 => var1.Profile == null).Expression.ToDebugView();
 
         // Assert
-        NFluent.Check.That(dynamicExpression).Equals(expression);
+        dynamicExpression.Should().Be(expression);
     }
 
     [Theory]

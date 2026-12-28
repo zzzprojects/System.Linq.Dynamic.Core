@@ -1,7 +1,7 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public partial class QueryableTests
@@ -17,7 +17,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = queryable.DefaultIfEmpty();
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -31,7 +31,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.Select("it.Roles.Where(r => r.Name == \"Admin\").DefaultIfEmpty().FirstOrDefault()").ToDynamicArray<object>();
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -45,8 +45,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = queryable.DefaultIfEmpty();
 
             // Assert
-            Check.That(result).IsNotNull();
-            Check.That(expected).IsNotNull();
+            result.Should().NotBeNull();
+            expected.Should().NotBeNull();
         }
 
         [Fact]
@@ -60,7 +60,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.Select("it.Roles.Where(r => r.Name == \"a\").DefaultIfEmpty().FirstOrDefault()").ToDynamicArray<object>();
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -75,7 +75,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = queryable.DefaultIfEmpty(user);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -90,7 +90,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.Select("it.Roles.Where(r => r.Name == \"Admin\").DefaultIfEmpty(@0).FirstOrDefault()", role).ToDynamicArray<object>();
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -105,7 +105,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = queryable.DefaultIfEmpty(user);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -120,7 +120,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.Select("it.Roles.Where(r => r.Name == \"a\").DefaultIfEmpty(@0).FirstOrDefault()", role).ToDynamicArray<object>();
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
     }
 }

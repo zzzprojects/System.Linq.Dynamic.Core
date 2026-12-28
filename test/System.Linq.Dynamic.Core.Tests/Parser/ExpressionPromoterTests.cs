@@ -105,7 +105,7 @@ namespace System.Linq.Dynamic.Core.Tests.Parser
             var promotedExpression = expressionPromoter.Promote(literalExpression, targetType, exact: false, true);
 
             // Assert: Promotion should still work even if the cache was cleaned
-            promotedExpression.Should().NotBeNull(); // Ensure `Promote()` still returns a valid expression
+            promotedExpression.Should().NotBeNull(); // Ensure `Promote()` still returns a valid expression;
         }
     }
 

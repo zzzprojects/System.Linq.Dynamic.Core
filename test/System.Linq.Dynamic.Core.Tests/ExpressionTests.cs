@@ -9,7 +9,6 @@ using System.Xml;
 using FluentAssertions;
 using Moq;
 using Newtonsoft.Json.Linq;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests
@@ -99,7 +98,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = users.Where("Income == 1 AndAlso Income == 2").ToArray();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -450,8 +449,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var result2 = qry.Select("it == 2 ? it : null").ToDynamicList<int?>();
 
             // Assert
-            Check.That(result1).ContainsExactly(realResult1);
-            Check.That(result2).ContainsExactly(realResult2);
+            result1.Should().BeEquivalentTo(realResult1);
+            result2.Should().BeEquivalentTo(realResult2);
         }
 
         [Fact]
@@ -467,8 +466,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var result2 = qry.Select("it == null ? null : it").ToDynamicList<SimpleValuesModel>();
 
             // Assert
-            Check.That(result1).ContainsExactly(realResult1);
-            Check.That(result2).ContainsExactly(realResult2);
+            result1.Should().BeEquivalentTo(realResult1);
+            result2.Should().BeEquivalentTo(realResult2);
         }
 
         [Fact]
@@ -483,7 +482,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = qry.Select("it == 2 ? 99 : 100").ToDynamicList<int>();
 
             // Assert
-            Check.That(result).ContainsExactly(realResult);
+            result.Should().BeEquivalentTo(realResult);
         }
 
         [Fact]
@@ -498,7 +497,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = qry.Where("it == 2 or it == 3").ToDynamicList<int>();
 
             // Assert
-            Check.That(realResult).ContainsExactly(result);
+            realResult.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -513,7 +512,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = qry.Where("it == 2 || it == 3").ToDynamicList<int>();
 
             // Assert
-            Check.That(realResult).ContainsExactly(result);
+            realResult.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -528,7 +527,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = qry.Where("s == \"s\" and i == 2").ToDynamicList();
 
             // Assert
-            Check.That(realResult).ContainsExactly(result);
+            realResult.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -543,7 +542,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = qry.Where("s == \"s\" && i == 2").ToDynamicList();
 
             // Assert
-            Check.That(realResult).ContainsExactly(result);
+            realResult.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -719,7 +718,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = values.Select(i => i / 10);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -833,25 +832,25 @@ namespace System.Linq.Dynamic.Core.Tests
 
 
             // Assert
-            Check.That(resultLessThan.ToArray()).ContainsExactly(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3);
-            Check.That(resultLessThanEqual.ToArray()).ContainsExactly(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3, TestEnum.Var4);
-            Check.That(resultGreaterThan.ToArray()).ContainsExactly(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3);
-            Check.That(resultGreaterThanEqual.ToArray()).ContainsExactly(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3, TestEnum.Var4);
+            resultLessThan.ToArray().Should().Equal(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3);
+            resultLessThanEqual.ToArray().Should().Equal(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3, TestEnum.Var4);
+            resultGreaterThan.ToArray().Should().Equal(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3);
+            resultGreaterThanEqual.ToArray().Should().Equal(TestEnum.Var1, TestEnum.Var2, TestEnum.Var3, TestEnum.Var4);
 
-            Check.That(resultEqualItLeft.Single()).Equals(TestEnum.Var5);
-            Check.That(resultEqualItRight.Single()).Equals(TestEnum.Var5);
+            ((object)resultEqualItLeft.Single()).Should().Be(TestEnum.Var5);
+            ((object)resultEqualItRight.Single()).Should().Be(TestEnum.Var5);
 
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnum.Var5);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnum.Var5);
+            ((object)resultEqualEnumParamLeft.Single()).Should().Be(TestEnum.Var5);
+            ((object)resultEqualEnumParamRight.Single()).Should().Be(TestEnum.Var5);
 
-            Check.That(resultEqualIntParamLeft.Single()).Equals(TestEnum.Var5);
-            Check.That(resultEqualIntParamRight.Single()).Equals(TestEnum.Var5);
+            ((object)resultEqualIntParamLeft.Single()).Should().Be(TestEnum.Var5);
+            ((object)resultEqualIntParamRight.Single()).Should().Be(TestEnum.Var5);
 
-            Check.That(resultEqualStringParamLeft.Single()).Equals(TestEnum.Var5);
-            Check.That(resultEqualStringParamRight.Single()).Equals(TestEnum.Var5);
+            ((object)resultEqualStringParamLeft.Single()).Should().Be(TestEnum.Var5);
+            ((object)resultEqualStringParamRight.Single()).Should().Be(TestEnum.Var5);
 
-            Check.That(resultEqualStringMixedCaseParamLeft.Single()).Equals(TestEnum.Var5);
-            Check.That(resultEqualStringMixedCaseParamRight.Single()).Equals(TestEnum.Var5);
+            ((object)resultEqualStringMixedCaseParamLeft.Single()).Should().Be(TestEnum.Var5);
+            ((object)resultEqualStringMixedCaseParamRight.Single()).Should().Be(TestEnum.Var5);
         }
 
         [Fact]
@@ -904,17 +903,17 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualDoubleParamRight = qry.Where("it.B == @0", 1.0).ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamLeft.Single()).B.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamRight.Single()).B.Should().Be(TestEnum2.Var2);
 
-            Check.That(resultEqualIntParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualIntParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualIntParamLeft.Single()).B.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualIntParamRight.Single()).B.Should().Be(TestEnum2.Var2);
 
-            Check.That(resultEqualDecimalParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualDecimalParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualDecimalParamLeft.Single()).B.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualDecimalParamRight.Single()).B.Should().Be(TestEnum2.Var2);
 
-            Check.That(resultEqualDoubleParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualDoubleParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualDoubleParamLeft.Single()).B.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualDoubleParamRight.Single()).B.Should().Be(TestEnum2.Var2);
         }
 
         [Fact]
@@ -928,8 +927,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualIntParamRight = qry.Where("it.E == 1").ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualIntParamLeft.Single()).Equals(TestEnumPublic.Var2);
-            Check.That(resultEqualIntParamRight.Single()).Equals(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualIntParamLeft.Single()).E.Should().Be(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualIntParamRight.Single()).E.Should().Be(TestEnumPublic.Var2);
         }
 
         [Fact]
@@ -944,8 +943,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualEnumParamRight = qry.Where($"it.E == {enumType}.Var2").ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnumPublic.Var2);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualEnumParamLeft.Single()).E.Should().Be(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualEnumParamRight.Single()).E.Should().Be(TestEnumPublic.Var2);
         }
 
         [Fact]
@@ -963,8 +962,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualEnumParamRight = qry.Where($"it.B == {enumType}.Var2").ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamLeft.Single()).B.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamRight.Single()).B.Should().Be(TestEnum2.Var2);
         }
 
         [Fact]
@@ -979,8 +978,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualEnumParamRight = qry.Where($"it.E == {enumType}.Var2").ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnumPublic.Var2);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualEnumParamLeft.Single()).E.Should().Be(TestEnumPublic.Var2);
+            ((TestEnumClass)resultEqualEnumParamRight.Single()).E.Should().Be(TestEnumPublic.Var2);
         }
 
         [Fact]
@@ -1057,11 +1056,11 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualIntParamRight = qry.Where("it.C == @0", 1).ToDynamicArray();
 
             // Assert
-            Check.That(resultEqualEnumParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualEnumParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamLeft.Single()).C.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualEnumParamRight.Single()).C.Should().Be(TestEnum2.Var2);
 
-            Check.That(resultEqualIntParamLeft.Single()).Equals(TestEnum2.Var2);
-            Check.That(resultEqualIntParamRight.Single()).Equals(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualIntParamLeft.Single()).C.Should().Be(TestEnum2.Var2);
+            ((TestEnumClass)resultEqualIntParamRight.Single()).C.Should().Be(TestEnum2.Var2);
         }
 
         [Fact]
@@ -1392,7 +1391,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultExpected = qry.Where(x => x == 1 || x == 2);
 
             // Assert
-            Check.That(resultExpected.ToArray()).ContainsExactly(result.ToDynamicArray<short>());
+            resultExpected.ToArray().Should().BeEquivalentTo(result.ToDynamicArray<short>());
         }
 
         [Fact]
@@ -1436,7 +1435,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var testRange = Enumerable.Range(1, 10).ToArray();
 
             // Act + Assert
-            Check.ThatCode(() => testRange.AsQueryable().Where("it not not in (2,4,6,8)").ToArray()).Throws<ParseException>();
+            Action act = () => testRange.AsQueryable().Where("it not not in (2,4,6,8)").ToArray();
+            act.Should().Throw<ParseException>();
         }
 
         [Fact]
@@ -1486,7 +1486,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var baseQuery = new int?[] { 1, 2, null, 3, 4 }.AsQueryable();
 
             // Act + Assert
-            Check.ThatCode(() => baseQuery.Select("isnull(it, 0, 4)")).Throws<ParseException>();
+            Action act = () => baseQuery.Select("isnull(it, 0, 4)");
+            act.Should().Throw<ParseException>();
         }
 
         [Fact]
@@ -1522,7 +1523,7 @@ namespace System.Linq.Dynamic.Core.Tests
         //     var dynamicResult = queryable.Where("it.ObjectId > @0", id).ToArray();
 
         //     // Assert
-        //     Check.That(dynamicResult).ContainsExactly(result);
+        //     dynamicResult.Should().BeEquivalentTo(result);
         // }
 
         // [Fact]
@@ -1537,7 +1538,7 @@ namespace System.Linq.Dynamic.Core.Tests
         //     var dynamicResult = queryable.First("it.ObjectId == @0", ObjectId.Parse(id));
 
         //     // Assert
-        //     Check.That(dynamicResult.Id).Equals(result.Id);
+        //     dynamicResult.Id.Should().Be(result.Id);
         // }
 
         // [Fact]
@@ -1552,7 +1553,7 @@ namespace System.Linq.Dynamic.Core.Tests
         //     var dynamicResult = queryable.First("it.ObjectId != @0", ObjectId.Parse(id));
 
         //     // Assert
-        //     Check.That(dynamicResult.Id).Equals(result.Id);
+        //     dynamicResult.Id.Should().Be(result.Id);
         // }
 
         [Fact]
@@ -1582,7 +1583,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = users.AsQueryable().Select("new (Id, Income as I)").FirstOrDefault();
 
             // Assert
-            Check.That(result).Equals(expectedResult);
+            ((object)result).Should().BeEquivalentTo((object)expectedResult);
         }
 
         [Fact]
@@ -1596,7 +1597,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = users.AsQueryable().Select("new { Id, Income as I }").FirstOrDefault();
 
             // Assert
-            Check.That(result).Equals(expectedResult);
+            ((object)result).Should().BeEquivalentTo((object)expectedResult);
         }
 
         [Fact]
@@ -1610,7 +1611,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = values.Select(i => i % 3);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -1624,7 +1625,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = values.Select(i => i * 10);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -1766,7 +1767,7 @@ namespace System.Linq.Dynamic.Core.Tests
             // Assert
             string queryAsString = resultDynamic.ToString();
             queryAsString = queryAsString.Substring(queryAsString.IndexOf(".Select") + 1).TrimEnd(']');
-            Check.That(queryAsString).Equals(query);
+            queryAsString.Should().Be(query);
         }
 
         [Theory]
@@ -1825,7 +1826,7 @@ namespace System.Linq.Dynamic.Core.Tests
             // Assert
             string queryAsString = resultDynamic.ToString();
             queryAsString = queryAsString.Substring(queryAsString.IndexOf(".Select") + 1).TrimEnd(']');
-            Check.That(queryAsString).Equals(query);
+            queryAsString.Should().Be(query);
         }
 
         [Fact]
@@ -1870,7 +1871,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = q.OrderBy(config, "np(date1)").Select("id").ToDynamicArray<int>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1888,7 +1889,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = q.OrderBy(config, "np(date1.Value.Year)").Select("id").ToDynamicArray<int>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1904,7 +1905,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(it.NullableInt)").ToDynamicArray<int?>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1920,7 +1921,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(it.Profile.UserProfileDetails.Id)").ToDynamicArray<long?>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1941,7 +1942,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select(config, "np(it.Profile.UserProfileDetails.Id)").ToDynamicArray<long>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1955,7 +1956,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(NullableInt, 100)").ToDynamicArray<int>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1969,7 +1970,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(UserName, \"x\")").ToDynamicArray<string>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -1985,7 +1986,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(it.UserName, \"x\")").ToDynamicArray<string>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -2001,7 +2002,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = testModels.AsQueryable().Select("np(it.Profile.UserProfileDetails.Id, 100)").ToDynamicArray<long>();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -2011,9 +2012,12 @@ namespace System.Linq.Dynamic.Core.Tests
             var q = User.GenerateSampleModels(1, true).AsQueryable();
 
             // Act
-            Check.ThatCode(() => q.Select("np()")).Throws<ParseException>();
-            Check.ThatCode(() => q.Select("np(it.Profile.UserProfileDetails.Id, 1, 2)")).Throws<ParseException>();
-            Check.ThatCode(() => q.Select("np(1)")).Throws<ParseException>();
+            Action act1 = () => q.Select("np()");
+            act1.Should().Throw<ParseException>();
+            Action act2 = () => q.Select("np(it.Profile.UserProfileDetails.Id, 1, 2)");
+            act2.Should().Throw<ParseException>();
+            Action act3 = () => q.Select("np(1)");
+            act3.Should().Throw<ParseException>();
         }
 
         [Fact]
@@ -2027,7 +2031,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = users.Where("Income == 1 OrElse Income == 2").ToArray();
 
             // Assert
-            Check.That(resultDynamic).ContainsExactly(result);
+            resultDynamic.Should().BeEquivalentTo(result);
         }
 
         [Fact]
@@ -2040,7 +2044,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var orderBy = qry.OrderBy("Id asc, Profile.Age desc");
 
             // Assert
-            Check.That(qry.OrderBy(x => x.Id).ThenByDescending(x => x.Profile.Age).ToArray()).ContainsExactly(orderBy.ToArray());
+            qry.OrderBy(x => x.Id).ThenByDescending(x => x.Profile.Age).ToArray().Should().BeEquivalentTo(orderBy.ToArray());
         }
 
         [Fact]
@@ -2102,7 +2106,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var qry = new[] { 10, 20, 30 }.AsQueryable();
 
             // Act and Assert
-            Check.ThatCode(() => qry.Select("it <<< 1")).Throws<ParseException>();
+            Action act = () => qry.Select("it <<< 1");
+            act.Should().Throw<ParseException>();
         }
 
         private static void ExpressionTests_ShiftInternal<TItemType, TResult>()
@@ -2195,11 +2200,11 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultLessThanEqual = baseQuery.Where("it <= @0", "3");
 
             // Assert
-            Check.That(resultGreaterThan.ToArray()).ContainsExactly("3", "4");
-            Check.That(resultGreaterThanEqual.ToArray()).ContainsExactly("2", "3", "4");
+            resultGreaterThan.ToArray().Should().Equal("3", "4");
+            resultGreaterThanEqual.ToArray().Should().Equal("2", "3", "4");
 
-            Check.That(resultLessThan.ToArray()).ContainsExactly("1", "2");
-            Check.That(resultLessThanEqual.ToArray()).ContainsExactly("1", "2", "3");
+            resultLessThan.ToArray().Should().Equal("1", "2");
+            resultLessThanEqual.ToArray().Should().Equal("1", "2", "3");
         }
 
         [Fact]
@@ -2279,7 +2284,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var expected = values.Select(i => i - 10);
 
             // Assert
-            Check.That(result).ContainsExactly(expected);
+            result.Should().BeEquivalentTo(expected);
         }
 
         [Fact]
@@ -2302,16 +2307,16 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultEqualIntParamRight = qry.Where("it = @0", 5);
 
             // Assert
-            Check.That(resultLessThan.ToArray()).ContainsExactly(1, 2, 3);
-            Check.That(resultLessThanEqual.ToArray()).ContainsExactly(1, 2, 3, 4);
-            Check.That(resultGreaterThan.ToArray()).ContainsExactly(1, 2, 3);
-            Check.That(resultGreaterThanEqual.ToArray()).ContainsExactly(1, 2, 3, 4);
+            resultLessThan.ToArray().Should().Equal(1, 2, 3);
+            resultLessThanEqual.ToArray().Should().Equal(1, 2, 3, 4);
+            resultGreaterThan.ToArray().Should().Equal(1, 2, 3);
+            resultGreaterThanEqual.ToArray().Should().Equal(1, 2, 3, 4);
 
-            Check.That(resultEqualItLeft.Single()).Equals(5);
-            Check.That(resultEqualItRight.Single()).Equals(5);
+            ((object)resultEqualItLeft.Single()).Should().Be(5);
+            ((object)resultEqualItRight.Single()).Should().Be(5);
 
-            Check.That(resultEqualIntParamLeft.Single()).Equals(5);
-            Check.That(resultEqualIntParamRight.Single()).Equals(5);
+            ((object)resultEqualIntParamLeft.Single()).Should().Be(5);
+            ((object)resultEqualIntParamRight.Single()).Should().Be(5);
         }
 
         [Fact]
