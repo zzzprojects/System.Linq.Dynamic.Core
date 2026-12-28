@@ -43,4 +43,8 @@
         <EmbeddedResource Remove="TestResults\**" />
         <None Remove="TestResults\**" />
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Update="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    </ItemGroup>
 </Project>

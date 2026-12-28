@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
     <PropertyGroup>
         <Authors>Stef Heyenrath</Authors>
-        <TargetFrameworks>net452;netcoreapp3.1;net8.0;net10.0;net11.0</TargetFrameworks>
+        <TargetFrameworks>net462;netcoreapp3.1;net8.0;net10.0;net11.0</TargetFrameworks>
         <DebugType>full</DebugType>
         <SignAssembly>True</SignAssembly>
         <LangVersion>latest</LangVersion>
@@ -26,5 +26,9 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
         </PackageReference>
         <PackageReference Include="xunit" Version="2.9.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Update="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     </ItemGroup>
 </Project>
