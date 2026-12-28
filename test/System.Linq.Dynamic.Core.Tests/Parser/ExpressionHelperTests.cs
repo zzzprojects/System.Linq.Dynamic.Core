@@ -1,4 +1,4 @@
-﻿using System.Linq.Dynamic.Core.Parser;
+using System.Linq.Dynamic.Core.Parser;
 using System.Linq.Expressions;
 using FluentAssertions;
 using Xunit;

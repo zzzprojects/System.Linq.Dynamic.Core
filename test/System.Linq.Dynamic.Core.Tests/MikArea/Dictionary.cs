@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq.Expressions;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests.MikArea
@@ -57,7 +56,7 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
                 .OrderBy("CompanyName")
                 .Select("new(City as City, Phone)").ToDynamicList();
 
-            Check.That("ZZZ2").IsEqualTo((string)data.First().City);
+            "ZZZ2".Should().Be((string)data.First().City);
         }
 
         [Fact]
@@ -76,8 +75,8 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
                 .OrderBy("City")
                 .Select("new(City as City, Phone)").ToDynamicList();
 
-            Check.That("ZZZ1").IsEqualTo((string)data.First().City);
-            Check.That(3).IsEqualTo(data.Count);
+            "ZZZ1".Should().Be((string)data.First().City);
+            3.Should().Be(data.Count);
         }
 
         [Fact]
@@ -101,9 +100,9 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
                 .OrderBy("City")
                 .Select("new(City as City, Phone)").ToDynamicList();
 
-            Check.That(3).IsEqualTo(noDynamicList.Count);
-            Check.That("ZZZ1").IsEqualTo((string)data.First().City);
-            Check.That(3).IsEqualTo(data.Count);
+            3.Should().Be(noDynamicList.Count);
+            "ZZZ1".Should().Be((string)data.First().City);
+            3.Should().Be(data.Count);
         }
 
         [Fact(Skip = "Fails sometimes in GitHub CI build")]
@@ -121,8 +120,8 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
             var x1 = lambda.DynamicInvoke(CreateDicParameter("Julio"));
             var x2 = lambda.DynamicInvoke(CreateDicParameter("John"));
 
-            Check.That(x1).IsEqualTo("Julio7JulioTest");
-            Check.That(x2).IsEqualTo("John7JohnTest");
+            x1.Should().Be("Julio7JulioTest");
+            x2.Should().Be("John7JohnTest");
         }
     }
 }

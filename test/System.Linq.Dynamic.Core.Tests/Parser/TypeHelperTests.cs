@@ -1,6 +1,5 @@
-﻿using System.Linq.Dynamic.Core.Parser;
+using System.Linq.Dynamic.Core.Parser;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests.Parser;
@@ -41,7 +40,7 @@ public class TypeHelperTests
         var result = TypeHelper.IsCompatibleWith(typeof(int), typeof(int));
 
         // Assert
-        Check.That(result).IsTrue();
+        result.Should().BeTrue();
     }
 
     [Fact]
@@ -51,7 +50,7 @@ public class TypeHelperTests
         var result = TypeHelper.IsCompatibleWith(typeof(int), typeof(long));
 
         // Assert
-        Check.That(result).IsTrue();
+        result.Should().BeTrue();
     }
 
     [Theory]
@@ -105,6 +104,6 @@ public class TypeHelperTests
         var result = TypeHelper.IsCompatibleWith(typeof(long), typeof(int));
 
         // Assert
-        Check.That(result).IsFalse();
+        result.Should().BeFalse();
     }
 }

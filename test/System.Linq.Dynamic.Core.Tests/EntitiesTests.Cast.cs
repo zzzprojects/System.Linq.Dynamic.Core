@@ -1,6 +1,6 @@
-﻿using NFluent;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests;
 
 public partial class EntitiesTests
@@ -43,7 +43,7 @@ public partial class EntitiesTests
         var result = _context.Blogs.AsQueryable().Select("BlogId == 2 ? BlogId : null").ToDynamicList<int?>();
 
         // Assert
-        Check.That(result).ContainsExactly(expectedResult);
+        result.Should().Equal(expectedResult);
     }
 
     [Fact]

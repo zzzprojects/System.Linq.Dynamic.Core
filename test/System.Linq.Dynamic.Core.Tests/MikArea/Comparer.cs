@@ -1,10 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq.Expressions;
-using NFluent;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests.MikArea
 {
 
@@ -61,15 +61,15 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
 
             for (var i = 0; i < test2.Count; i++)
             {
-                Check.That(test2.ElementAt(i).CompanyName).IsEqualTo(test2_V2.ElementAt(i).CompanyName);
+                test2.ElementAt(i).CompanyName.Should().Be(test2_V2.ElementAt(i).CompanyName);
             }
             for (var i = 0; i < test1.Count; i++)
             {
-                Check.That(test1.ElementAt(i).CompanyName).IsEqualTo(test1_V2.ElementAt(i).CompanyName);
+                test1.ElementAt(i).CompanyName.Should().Be(test1_V2.ElementAt(i).CompanyName);
             }
             for (var i = 0; i < test3.Count; i++)
             {
-                Check.That(test3.ElementAt(i).CompanyName).IsEqualTo(test3_V2.ElementAt(i).CompanyName);
+                test3.ElementAt(i).CompanyName.Should().Be(test3_V2.ElementAt(i).CompanyName);
             }
         }
 
@@ -85,9 +85,9 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
             var check2_V2 = customers.AsQueryable().GroupBy("City", "new(CompanyName as Name, Phone)", StringComparer.InvariantCultureIgnoreCase);
             var check3_V2 = customers.AsQueryable().GroupBy("City", "new(CompanyName as Name, Phone)");
 
-            Check.That(check.Count).IsEqualTo(check_V2.Count());
-            Check.That(check2.Count).IsEqualTo(check2_V2.Count());
-            Check.That(check3.Count).IsEqualTo(check3_V2.Count());
+            check.Count.Should().Be(check_V2.Count());
+            check2.Count.Should().Be(check2_V2.Count());
+            check3.Count.Should().Be(check3_V2.Count());
         }
 
         [Fact]
@@ -109,7 +109,7 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
             var result = ((IEnumerable)del.DynamicInvoke(isTrue, abc)).GetEnumerator();
             result.MoveNext();
             var t = result.Current;
-            Check.That(t).IsNotNull();
+            t.Should().NotBeNull();
         }
         [Fact]
         public void Comparer_Parameter_2()
@@ -130,7 +130,7 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
             var result = ((IEnumerable)del.DynamicInvoke(isTrue, abc)).GetEnumerator();
             result.MoveNext();
             var t = result.Current;
-            Check.That(t).IsNull();
+            t.Should().BeNull();
         }
 
         [Fact]
@@ -147,7 +147,7 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
             var result = ((IEnumerable)del.DynamicInvoke(abc)).GetEnumerator();
             result.MoveNext();
             var t = result.Current;
-            Check.That(t).IsNotNull();
+            t.Should().NotBeNull();
         }
 
         [Fact]
@@ -173,7 +173,7 @@ namespace System.Linq.Dynamic.Core.Tests.MikArea
                 return;
             }
 
-            Check.That(t).IsNull();
+            t.Should().BeNull();
         }
     }
 }

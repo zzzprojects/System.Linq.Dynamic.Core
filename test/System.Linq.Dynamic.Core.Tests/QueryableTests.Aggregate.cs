@@ -1,4 +1,4 @@
-﻿using Xunit;
+using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests
 {

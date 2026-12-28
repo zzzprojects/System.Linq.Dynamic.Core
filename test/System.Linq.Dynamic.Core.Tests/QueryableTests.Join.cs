@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests
@@ -181,13 +180,13 @@ namespace System.Linq.Dynamic.Core.Tests
             var people = new List<Person> { person };
             var pets = new List<Pet> { new Pet { Name = "Daisy", OwnerId = person.Id } };
 
-            Check.ThatCode(() =>
-                people.AsQueryable()
-                    .Join(
-                        pets,
-                        "it.Id",
-                        "Name", // This is wrong
-                        "new(outer.Name as OwnerName, inner.Name as Pet)")).Throws<ParseException>();
+            Action act = () => people.AsQueryable()
+                .Join(
+                    pets,
+                    "it.Id",
+                    "Name", // This is wrong
+                    "new(outer.Name as OwnerName, inner.Name as Pet)");
+            act.Should().Throw<ParseException>();
         }
     }
 }

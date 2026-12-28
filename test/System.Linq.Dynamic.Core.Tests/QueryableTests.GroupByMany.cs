@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests;
@@ -44,15 +43,15 @@ public partial class QueryableTests
 
         var sel = lst.GroupByMany("Item1", "Item2").ToList();
 
-        Check.That(sel.Count).Equals(2);
+        sel.Count.Should().Be(2);
 
         var firstGroupResult = sel.First();
-        Check.That(firstGroupResult.ToString()).Equals("1 (3)");
-        Check.That(firstGroupResult.Subgroups.Count()).Equals(1);
+        firstGroupResult.ToString().Should().Be("1 (3)");
+        firstGroupResult.Subgroups.Count().Should().Be(1);
 
         var skippedGroupResult = sel.Skip(1).First();
-        Check.That(skippedGroupResult.ToString()).Equals("2 (4)");
-        Check.That(skippedGroupResult.Subgroups.Count()).Equals(2);
+        skippedGroupResult.ToString().Should().Be("2 (4)");
+        skippedGroupResult.Subgroups.Count().Should().Be(2);
     }
 
     [Fact]

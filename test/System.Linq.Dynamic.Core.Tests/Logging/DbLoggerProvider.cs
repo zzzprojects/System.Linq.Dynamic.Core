@@ -1,4 +1,4 @@
-﻿#if EFCORE
+#if EFCORE
 using Microsoft.EntityFrameworkCore.Storage.Internal;
 using Microsoft.Extensions.Logging;
 

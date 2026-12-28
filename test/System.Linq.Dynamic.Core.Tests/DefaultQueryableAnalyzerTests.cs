@@ -1,10 +1,10 @@
-﻿using Linq.PropertyTranslator.Core;
+using Linq.PropertyTranslator.Core;
 using LinqKit;
-using NFluent;
 using QueryInterceptor.Core;
 using System.Linq.Dynamic.Core.Tests.Helpers.Entities;
 using Xunit;
 
+using FluentAssertions;
 #if EFCORE
 using Microsoft.EntityFrameworkCore;
 #else
@@ -50,7 +50,7 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsTrue();
+        result.Should().BeTrue();
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsTrue();
+        result.Should().BeTrue();
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsTrue();
+        result.Should().BeTrue();
     }
 
     [Fact]
@@ -89,7 +89,7 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsFalse();
+        result.Should().BeFalse();
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsFalse();
+        result.Should().BeFalse();
     }
 
     [Fact]
@@ -115,6 +115,6 @@ public class DefaultQueryableAnalyzerTests : IClassFixture<EntitiesTestsDatabase
         bool result = _queryableAnalyzer.SupportsLinqToObjects(query);
 
         // Assert
-        Check.That(result).IsFalse();
+        result.Should().BeFalse();
     }
 }

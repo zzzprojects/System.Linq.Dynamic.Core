@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
-using NFluent;
+using System.Collections.Generic;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public class DynamicEnumerableExtensionsTests
@@ -13,7 +13,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = new List<int> { 0, 1 }.ToDynamicList(typeof(int));
 
             // Assert
-            Check.That(result).ContainsExactly(0, 1);
+            result.Should().Equal(0, 1);
         }
 
         [Fact]
@@ -23,7 +23,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = new List<dynamic> { 0, 1 }.ToDynamicList(typeof(int));
 
             // Assert
-            Check.That(result).ContainsExactly(0, 1);
+            result.Should().Equal(0, 1);
         }
 
         [Fact]
@@ -33,7 +33,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = new List<object> { 0, 1 }.ToDynamicList(typeof(int));
 
             // Assert
-            Check.That(result).ContainsExactly(0, 1);
+            result.Should().Equal(0, 1);
         }
     }
 }

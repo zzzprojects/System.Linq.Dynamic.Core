@@ -1,9 +1,9 @@
-﻿using NFluent;
 using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Tests.Entities;
 using Xunit;
 using User = System.Linq.Dynamic.Core.Tests.Helpers.Models.User;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public class ComplexTests
@@ -27,7 +27,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var parameters = new List<object> { tags };
             var query = claims.AsQueryable().Where("Tags.Any(@0.Contains(it)) AND Balance > 100", parameters.ToArray()).ToArray();
 
-            Check.That(query).ContainsExactly(claim2);
+            query.Should().Equal(claim2);
         }
 
         /// <summary>

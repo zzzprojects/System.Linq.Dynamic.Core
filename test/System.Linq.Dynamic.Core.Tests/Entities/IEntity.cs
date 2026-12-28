@@ -1,4 +1,4 @@
-﻿
+
 namespace System.Linq.Dynamic.Core.Tests.Entities
 {
     public interface IEntity

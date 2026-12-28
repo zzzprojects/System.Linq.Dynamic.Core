@@ -1,4 +1,3 @@
-﻿using NFluent;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using FluentAssertions;
 using Xunit;
@@ -18,7 +17,7 @@ public partial class QueryableTests
         var result = users.AsQueryable().Where("Income == @0.Select(Income).Min()", users).Select("Id");
 
         // Assert
-        Check.That(result.ToDynamicArray().Cast<Guid>()).ContainsExactly(realResult);
+        result.ToDynamicArray().Cast<Guid>().Should().Equal(realResult);
     }
 
     [Fact]
@@ -33,7 +32,7 @@ public partial class QueryableTests
         var result = users.AsQueryable().Where("Income == @0.Select(Id).FirstOrDefault()", pets).Select("Id");
 
         // Assert
-        Check.That(result.ToDynamicArray().Cast<Guid>()).ContainsExactly(realResult);
+        result.ToDynamicArray().Cast<Guid>().Should().Equal(realResult);
     }
 
     [Fact]

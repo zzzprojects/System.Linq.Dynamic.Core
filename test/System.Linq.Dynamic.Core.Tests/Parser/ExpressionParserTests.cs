@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.CustomTypeProviders;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Parser;
@@ -7,7 +7,6 @@ using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using System.Linq.Expressions;
 using FluentAssertions;
 using Moq;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests.Parser;
@@ -294,7 +293,7 @@ public partial class ExpressionParserTests
         var parsedExpression = sut.Parse(null).ToString();
 
         // Assert
-        Check.That(parsedExpression).Equals(result);
+        parsedExpression.Should().Be(result);
     }
 
     [Theory]
@@ -311,7 +310,7 @@ public partial class ExpressionParserTests
         var parsedExpression = sut.Parse(null).ToString();
 
         // Assert
-        Check.That(parsedExpression).Equals(result);
+        parsedExpression.Should().Be(result);
     }
 
     [Theory]
@@ -328,7 +327,7 @@ public partial class ExpressionParserTests
         var parsedExpression = sut.Parse(null).ToString();
 
         // Assert
-        Check.That(parsedExpression).Equals(result);
+        parsedExpression.Should().Be(result);
     }
 
     [Fact]
@@ -402,7 +401,7 @@ public partial class ExpressionParserTests
         var parsedExpression = sut.Parse(null).ToString();
 
         // Assert
-        Check.That(parsedExpression).Equals("new [] {1, 2147483648}.Contains(x.MainCompanyId)");
+        parsedExpression.Should().Be("new [] {1, 2147483648}.Contains(x.MainCompanyId)");
     }
 
     [Fact]
@@ -433,7 +432,7 @@ public partial class ExpressionParserTests
         var constantExpression = (ConstantExpression)sut.Parse(null);
 
         // Assert
-        Check.That(constantExpression.Value).Equals(result);
+        constantExpression.Value.Should().Be(result);
     }
 
     [Theory]
@@ -456,8 +455,8 @@ public partial class ExpressionParserTests
         var unaryExpression = (UnaryExpression)sut.Parse(null);
 
         // Assert
-        Check.That(unaryExpression.Type).Equals(resultType);
-        Check.That(unaryExpression.ToString()).Equals(result);
+        unaryExpression.Type.Should().Be((Type)resultType);
+        unaryExpression.ToString().Should().Be((string)result);
     }
 
     [Theory]

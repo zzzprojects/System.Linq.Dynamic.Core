@@ -1,9 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq.Dynamic.Core.CustomTypeProviders;
 using System.Linq.Dynamic.Core.Tests.TestClasses;
 using FluentAssertions;
-using NFluent;
 using Xunit;
 
 namespace System.Linq.Dynamic.Core.Tests.CustomTypeProviders;
@@ -40,7 +39,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var types = _sut.GetCustomTypes();
 
         // Assert
-        Check.That(types.Count).IsStrictlyGreaterThan(0);
+        types.Count.Should().BeGreaterThan(0);
     }
 
     [Fact]
@@ -50,7 +49,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var result = _sut.ResolveType("dummy");
 
         // Assert
-        Check.That(result).IsNull();
+        result.Should().BeNull();
     }
 
     [Fact]
@@ -60,7 +59,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var result = _sut.ResolveType(typeof(DefaultDynamicLinqCustomTypeProviderTests).FullName!);
 
         // Assert
-        Check.That(result).IsNotNull();
+        result.Should().NotBeNull();
     }
 
     [Fact]
@@ -70,7 +69,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var result = _sut.ResolveTypeBySimpleName(nameof(TestClassWithDynamicLinqAttribute));
 
         // Assert
-        Check.That(result).IsNotNull();
+        result.Should().NotBeNull();
     }
 
     [Fact]
@@ -80,7 +79,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var result = _sut.ResolveTypeBySimpleName(nameof(DirectoryInfo));
 
         // Assert
-        Check.That(result).IsNotNull();
+        result.Should().NotBeNull();
     }
 
     [Fact]
@@ -90,6 +89,6 @@ public class DefaultDynamicLinqCustomTypeProviderTests
         var result = _sut.ResolveTypeBySimpleName("Dummy123");
 
         // Assert
-        Check.That(result).IsNull();
+        result.Should().BeNull();
     }
 }

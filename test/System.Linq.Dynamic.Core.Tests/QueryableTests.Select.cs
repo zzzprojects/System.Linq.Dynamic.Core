@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq.Dynamic.Core.CustomTypeProviders;
@@ -8,7 +8,6 @@ using FluentAssertions;
 using Linq.PropertyTranslator.Core;
 using QueryInterceptor.Core;
 using Xunit;
-using NFluent;
 using Newtonsoft.Json.Linq;
 #if AspNetCoreIdentity
 using Microsoft.AspNetCore.Identity;
@@ -127,8 +126,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var userRoles2 = qry.Select("new (Roles.Select(it.Id) as RoleIds)");
 
             // Assert
-            Check.That(userRoles1.Count()).IsEqualTo(1);
-            Check.That(userRoles2.Count()).IsEqualTo(1);
+            userRoles1.Count().Should().Be(1);
+            userRoles2.Count().Should().Be(1);
         }
 
         [Fact]
@@ -141,7 +140,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var userRoles = qry.Select("new (Roles.Select(it).ToArray() as Rolez)");
 
             // Assert
-            Check.That(userRoles.Count()).IsEqualTo(1);
+            userRoles.Count().Should().Be(1);
         }
 
         [Fact]
@@ -344,8 +343,8 @@ namespace System.Linq.Dynamic.Core.Tests
                 .Select<Example>(config, "new (it as Time, DayOfWeek as DOWNull, DayOfWeek as DOW, Second as Sec, int?(Second) as SecNull)");
 
             // Assert
-            Check.That(resultDynamic.First()).Equals(result.First());
-            Check.That(resultDynamic.Last()).Equals(result.Last());
+            ((object)resultDynamic.First()).Should().BeEquivalentTo((object)result.First());
+            ((object)resultDynamic.Last()).Should().BeEquivalentTo((object)result.Last());
         }
 
         [Fact]
@@ -364,8 +363,8 @@ namespace System.Linq.Dynamic.Core.Tests
                 .Select<ExampleWithConstructor>(config, "new (it as Time, DayOfWeek as DOWNull, DayOfWeek as DOW, Second as Sec, int?(Second) as SecNull)");
 
             // Assert
-            Check.That(resultDynamic.First()).Equals(result.First());
-            Check.That(resultDynamic.Last()).Equals(result.Last());
+            ((object)resultDynamic.First()).Should().BeEquivalentTo((object)result.First());
+            ((object)resultDynamic.Last()).Should().BeEquivalentTo((object)result.Last());
         }
 
         [Fact]
@@ -380,8 +379,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var resultDynamic = values.Select<ExampleWithConstructor2>(config, "new (it as value)");
 
             // Assert
-            Check.That(resultDynamic.First()).Equals(result.First());
-            Check.That(resultDynamic.Last()).Equals(result.Last());
+            ((object)resultDynamic.First()).Should().BeEquivalentTo((object)result.First());
+            ((object)resultDynamic.Last()).Should().BeEquivalentTo((object)result.Last());
         }
 
         [Fact]
@@ -429,8 +428,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var projectedData = queryable.Select<Example>(config, $"new {typeof(Example).FullName}(~ as Field)");
 
             // Assert
-            Check.That(projectedData.First().Field).Equals(1);
-            Check.That(projectedData.Last().Field).Equals(2);
+            ((Example)projectedData.First()).Field.Should().Be(1);
+            ((Example)projectedData.Last()).Field.Should().Be(2);
         }
 
         [Fact]
@@ -444,8 +443,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var projectedData = queryable.Select<Example.NestedDto>(config, $"new {typeof(Example.NestedDto).FullName}(~ as Name)");
 
             // Assert
-            Check.That(projectedData.First().Name).Equals("name1");
-            Check.That(projectedData.Last().Name).Equals("name2");
+            ((Example.NestedDto)projectedData.First()).Name.Should().Be("name1");
+            ((Example.NestedDto)projectedData.Last()).Name.Should().Be("name2");
         }
 
         [Fact]
@@ -459,8 +458,8 @@ namespace System.Linq.Dynamic.Core.Tests
             var projectedData = queryable.Select<Example.NestedDto.NestedDto2>(config, $"new {typeof(Example.NestedDto.NestedDto2).FullName}(~ as Name2)");
 
             // Assert
-            Check.That(projectedData.First().Name2).Equals("name1");
-            Check.That(projectedData.Last().Name2).Equals("name2");
+            ((object)projectedData.First().Name2).Should().Be("name1");
+            ((object)projectedData.Last().Name2).Should().Be("name2");
         }
 
         [Fact]
@@ -477,7 +476,7 @@ namespace System.Linq.Dynamic.Core.Tests
             string result = queryable.Select<int>(config, "it * it").ToString();
 
             // Assert
-            Check.That(result).Equals("System.Int32[].Select(Param_0 => (Param_0 * Param_0))");
+            result.Should().Be("System.Int32[].Select(Param_0 => (Param_0 * Param_0))");
         }
 
         [Fact]
@@ -494,7 +493,7 @@ namespace System.Linq.Dynamic.Core.Tests
             string result = queryable.Select<int>(config, "it * it").ToString();
 
             // Assert
-            Check.That(result).Equals("System.Int32[].Select(it => (it * it))");
+            result.Should().Be("System.Int32[].Select(it => (it * it))");
         }
 
 #if NET461 || NET5_0 || NET6_0 || NET7_0 || NET8_0 || NET9_0 || NET10_0
@@ -534,7 +533,7 @@ namespace System.Linq.Dynamic.Core.Tests
             var result = queryable.Select("new (Id, @Guid, 42 as Answer)").ToDynamicArray();
 
             // Assert
-            Check.That(result).IsNotNull();
+            result.Should().NotBeNull();
         }
 
         [Fact]
@@ -550,7 +549,8 @@ namespace System.Linq.Dynamic.Core.Tests
             Assert.Throws<ParseException>(() => qry.Select("new Id, UserName"));
             Assert.Throws<ParseException>(() => qry.Select("new (Id, UserName"));
             Assert.Throws<ParseException>(() => qry.Select("new (Id, UserName, Bad)"));
-            Check.ThatCode(() => qry.Select<User>("new User(it.Bad as Bad)")).Throws<ParseException>().WithMessage("No property or field 'Bad' exists in type 'User'");
+            Action act = () => qry.Select<User>("new User(it.Bad as Bad)");
+            act.Should().Throw<ParseException>().WithMessage("No property or field 'Bad' exists in type 'User'");
 
             Assert.Throws<ArgumentNullException>(() => DynamicQueryableExtensions.Select(null, "Id"));
             Assert.Throws<ArgumentNullException>(() => qry.Select(null));

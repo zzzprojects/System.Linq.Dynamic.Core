@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Exceptions;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
-using NFluent;
 using Xunit;
 
+using FluentAssertions;
 namespace System.Linq.Dynamic.Core.Tests
 {
     public partial class QueryableTests
@@ -176,10 +176,10 @@ namespace System.Linq.Dynamic.Core.Tests
 
             // Assert
             var realResult = realQuery.ToArray();
-            Check.That(realResult).IsNotNull();
+            realResult.Should().NotBeNull();
 
             var dynamicResult = dynamicQuery.ToDynamicArray();
-            Check.That(dynamicResult).IsNotNull();
+            dynamicResult.Should().NotBeNull();
         }
 
         [Fact]
@@ -277,13 +277,13 @@ namespace System.Linq.Dynamic.Core.Tests
             var people = new List<Person> { person };
             var pets = new List<Pet> { new Pet { Name = "Daisy", OwnerId = person.Id } };
 
-            Check.ThatCode(() =>
-                people.AsQueryable()
-                    .GroupJoin(
-                        pets,
-                        "it.Id",
-                        "Name", // This is wrong
-                        "new(outer.Name as OwnerName, inner as Pets)")).Throws<ParseException>();
+            Action act = () => people.AsQueryable()
+                .GroupJoin(
+                    pets,
+                    "it.Id",
+                    "Name", // This is wrong
+                    "new(outer.Name as OwnerName, inner as Pets)");
+            act.Should().Throw<ParseException>();
         }
     }
 }
