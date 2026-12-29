@@ -301,6 +301,11 @@ public class ParsingConfig
     public bool ConvertObjectToSupportComparison { get; set; }
 
     /// <summary>
+    /// Treat single-quoted literals as strings instead of characters. Defaults to <c>false</c>.
+    /// </summary>
+    public bool UseSingleQuotesForStrings { get; set; }
+
+    /// <summary>
     /// Defines the type of string literal parsing that will be performed.
     /// Default value is <c>StringLiteralParsingType.Default</c>.
     /// </summary>

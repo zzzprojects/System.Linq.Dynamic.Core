@@ -1048,7 +1048,7 @@ public class ExpressionParser
         var text = _textParser.CurrentToken.Text;
         var parsedStringValue = ParseStringAndEscape(text);
 
-        if (_textParser.CurrentToken.Text[0] == '\'')
+        if (text[0] == '\'' && !_parsingConfig.UseSingleQuotesForStrings)
         {
             if (parsedStringValue.Length != 1)
             {
