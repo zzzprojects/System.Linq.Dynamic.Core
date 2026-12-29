@@ -237,3 +237,7 @@ _Pvt_Extensions
 /test/**/coverage.*.opencover.xml
 /test/**/coverage.opencover.xml
 .nuget/
+
+# BenchmarkDotNet generated reports and traces
+**/BenchmarkDotNet.Artifacts/
+**/BenchmarkDotNet.Short/
