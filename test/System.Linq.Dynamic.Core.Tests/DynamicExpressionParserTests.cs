@@ -886,19 +886,17 @@ public class DynamicExpressionParserTests
         Assert.Equal(typeof(int), expression.Body.Type);
     }
 
-    public static IEnumerable<object?[]> Decimals()
+    public static TheoryData<string?, string, decimal> Decimals => new()
     {
-        return
-        [
-            ["de-DE", "1m", 1f],
-            ["de-DE", "-42,0m", -42m],
-            ["de-DE", "3,215m", 3.215m],
+        { "de-DE", "1m", 1m },
+        { "de-DE", "-42,0m", -42m },
+        { "de-DE", "3,215m", 3.215m },
 
-            [null, "1m", 1f],
-            [null, "-42.0m", -42m],
-            [null, "3.215m", 3.215m]
-        ];
-    }
+        { null, "1m", 1m },
+        { null, "-42.0m", -42m },
+        { null, "3.215m", 3.215m }
+    };
+
     [Theory]
     [MemberData(nameof(Decimals))]
     public void DynamicExpressionParser_ParseLambda_Decimal(string? culture, string expression, decimal expected)
@@ -920,21 +918,19 @@ public class DynamicExpressionParserTests
         result.Should().Be(expected);
     }
 
-    public static IEnumerable<object?[]> Floats()
+    public static TheoryData<string?, string, float> Floats => new()
     {
-        return
-        [
-            ["de-DE", "1F", 1f],
-            ["de-DE", "1f", 1f],
-            ["de-DE", "-42f", -42d],
-            ["de-DE", "3,215f", 3.215d],
+        { "de-DE", "1F", 1f },
+        { "de-DE", "1f", 1f },
+        { "de-DE", "-42f", -42f },
+        { "de-DE", "3,215f", 3.215f },
 
-            [null, "1F", 1f],
-            [null, "1f", 1f],
-            [null, "-42f", -42d],
-            [null, "3.215f", 3.215d],
-        ];
-    }
+        { null, "1F", 1f },
+        { null, "1f", 1f },
+        { null, "-42f", -42f },
+        { null, "3.215f", 3.215f }
+    };
+
     [Theory]
     [MemberData(nameof(Floats))]
     public void DynamicExpressionParser_ParseLambda_Float(string? culture, string expression, float expected)
@@ -956,25 +952,22 @@ public class DynamicExpressionParserTests
         result.Should().Be(expected);
     }
 
-    public static IEnumerable<object?[]> Doubles()
+    public static TheoryData<string?, string, double> Doubles => new()
     {
-        return
-        [
-            ["de-DE", "1D", 1d],
-            ["de-DE", "1d", 1d],
-            ["de-DE", "-42d", -42d],
-            ["de-DE", "3,215d", 3.215d],
-            ["de-DE", "1,2345E-4", 0.00012345d],
-            ["de-DE", "1,2345E4", 12345d],
+        { "de-DE", "1D", 1d },
+        { "de-DE", "1d", 1d },
+        { "de-DE", "-42d", -42d },
+        { "de-DE", "3,215d", 3.215d },
+        { "de-DE", "1,2345E-4", 0.00012345d },
+        { "de-DE", "1,2345E4", 12345d },
 
-            [null, "1D", 1d],
-            [null, "1d", 1d],
-            [null, "-42d", -42d],
-            [null, "3.215d", 3.215d],
-            [null, "1.2345E-4", 0.00012345d],
-            [null, "1.2345E4", 12345d]
-        ];
-    }
+        { null, "1D", 1d },
+        { null, "1d", 1d },
+        { null, "-42d", -42d },
+        { null, "3.215d", 3.215d },
+        { null, "1.2345E-4", 0.00012345d },
+        { null, "1.2345E4", 12345d }
+    };
 
     [Theory]
     [MemberData(nameof(Doubles))]

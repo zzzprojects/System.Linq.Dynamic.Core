@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq.Dynamic.Core.Parser;
 using System.Linq.Expressions;
@@ -11,21 +10,18 @@ public class NumberParserTests
 {
     private readonly ParsingConfig _parsingConfig = new();
 
-    public static object?[][] Decimals()
+    public static TheoryData<string?, string, decimal> Decimals => new()
     {
-        return
-        [
-            ["de-DE", "1", 1m],
-            ["de-DE", "-42", -42m],
-            ["de-DE", "3,215", 3.215m],
-            ["de-DE", "3.215", 3215m],
+        { "de-DE", "1", 1m },
+        { "de-DE", "-42", -42m },
+        { "de-DE", "3,215", 3.215m },
+        { "de-DE", "3.215", 3215m },
 
-            [null, "1", 1m],
-            [null, "-42", -42m],
-            [null, "3,215", 3215m],
-            [null, "3.215", 3.215m]
-        ];
-    }
+        { null, "1", 1m },
+        { null, "-42", -42m },
+        { null, "3,215", 3215m },
+        { null, "3.215", 3.215m }
+    };
 
     [Theory]
     [MemberData(nameof(Decimals))]
@@ -44,29 +40,26 @@ public class NumberParserTests
         result.Should().Be(expected);
     }
 
-    public static IEnumerable<object?[]> Floats()
+    public static TheoryData<string?, string, float> Floats => new()
     {
-        return new object?[][]
-        {
-            ["de-DE", "1", 1f],
-            ["de-DE", "-42", -42f],
-            ["de-DE", "3,215", 3.215f],
-            ["de-DE", "3.215", 3215f],
-            ["de-DE", "1,2345E-4", 0.00012345f],
-            ["de-DE", "1,2345e-4", 0.00012345f],
-            ["de-DE", "1,2345E4", 12345d],
-            ["de-DE", "1,2345e4", 12345d],
+        { "de-DE", "1", 1f },
+        { "de-DE", "-42", -42f },
+        { "de-DE", "3,215", 3.215f },
+        { "de-DE", "3.215", 3215f },
+        { "de-DE", "1,2345E-4", 0.00012345f },
+        { "de-DE", "1,2345e-4", 0.00012345f },
+        { "de-DE", "1,2345E4", 12345f },
+        { "de-DE", "1,2345e4", 12345f },
 
-            [null, "1", 1f],
-            [null, "-42", -42f],
-            [null, "3,215", 3215f],
-            [null, "3.215", 3.215f],
-            [null, "1.2345E-4", 0.00012345f],
-            [null, "1.2345e-4", 0.00012345f],
-            [null, "1.2345E4", 12345f],
-            [null, "1.2345e4", 12345f]
-        };
-    }
+        { null, "1", 1f },
+        { null, "-42", -42f },
+        { null, "3,215", 3215f },
+        { null, "3.215", 3.215f },
+        { null, "1.2345E-4", 0.00012345f },
+        { null, "1.2345e-4", 0.00012345f },
+        { null, "1.2345E4", 12345f },
+        { null, "1.2345e4", 12345f }
+    };
 
     [Theory]
     [MemberData(nameof(Floats))]
@@ -85,29 +78,26 @@ public class NumberParserTests
         result.Should().Be(expected);
     }
 
-    public static IEnumerable<object?[]> Doubles()
+    public static TheoryData<string?, string, double> Doubles => new()
     {
-        return new object?[][]
-        {
-            ["de-DE", "1", 1d],
-            ["de-DE", "-42", -42d],
-            ["de-DE", "3,215", 3.215d],
-            ["de-DE", "3.215", 3215d],
-            ["de-DE", "1,2345E-4", 0.00012345d],
-            ["de-DE", "1,2345e-4", 0.00012345d],
-            ["de-DE", "1,2345E4", 12345d],
-            ["de-DE", "1,2345e4", 12345d],
+        { "de-DE", "1", 1d },
+        { "de-DE", "-42", -42d },
+        { "de-DE", "3,215", 3.215d },
+        { "de-DE", "3.215", 3215d },
+        { "de-DE", "1,2345E-4", 0.00012345d },
+        { "de-DE", "1,2345e-4", 0.00012345d },
+        { "de-DE", "1,2345E4", 12345d },
+        { "de-DE", "1,2345e4", 12345d },
 
-            [null, "1", 1d],
-            [null, "-42", -42d],
-            [null, "3,215", 3215d],
-            [null, "3.215", 3.215d],
-            [null, "1.2345E-4", 0.00012345d],
-            [null, "1.2345e-4", 0.00012345d],
-            [null, "1.2345E4", 12345d],
-            [null, "1.2345e4", 12345d]
-        };
-    }
+        { null, "1", 1d },
+        { null, "-42", -42d },
+        { null, "3,215", 3215d },
+        { null, "3.215", 3.215d },
+        { null, "1.2345E-4", 0.00012345d },
+        { null, "1.2345e-4", 0.00012345d },
+        { null, "1.2345E4", 12345d },
+        { null, "1.2345e4", 12345d }
+    };
 
     [Theory]
     [MemberData(nameof(Doubles))]

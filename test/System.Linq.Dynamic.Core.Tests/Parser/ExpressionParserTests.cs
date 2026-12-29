@@ -5,6 +5,7 @@ using System.Linq.Dynamic.Core.Parser;
 using System.Linq.Dynamic.Core.Tests.Entities;
 using System.Linq.Dynamic.Core.Tests.Helpers.Models;
 using System.Linq.Expressions;
+using CultureAwareTesting.xUnit;
 using FluentAssertions;
 using Moq;
 using Xunit;
@@ -62,21 +63,21 @@ public partial class ExpressionParserTests
         public int Int { get; set; }
     }
 
-    public static IEnumerable<object?[]> BitwiseOperatorOnNullableData()
+    public static TheoryData<string, object?, object?> BitwiseOperatorOnNullableData => new()
     {
-        yield return ["NullableInt & 1", 1, null];
-        yield return ["1 & NullableInt", 1, null];
-        yield return ["NullableInt | 8", 11, null];
-        yield return ["NullableInt | Int", 7, null];
-        yield return ["NullableByte | Int", 7, null];
-        yield return ["NullableBool & true", true, null];
-        yield return ["NullableFlags & 1", 1, null];
+        { "NullableInt & 1", 1, null },
+        { "1 & NullableInt", 1, null },
+        { "NullableInt | 8", 11, null },
+        { "NullableInt | Int", 7, null },
+        { "NullableByte | Int", 7, null },
+        { "NullableBool & true", true, null },
+        { "NullableFlags & 1", 1, null },
 
         // Nullable long should not be converted to an int
-        yield return ["NullableLong | 1", 0x100000003L, null];
-        yield return ["Int | NullableLong", 0x100000006L, null];
-        yield return ["NullableLong & 0x100000000", 0x100000000L, null];
-    }
+        { "NullableLong | 1", 0x100000003L, null },
+        { "Int | NullableLong", 0x100000006L, null },
+        { "NullableLong & 0x100000000", 0x100000000L, null }
+    };
 
     [Theory]
     [MemberData(nameof(BitwiseOperatorOnNullableData))]
@@ -98,7 +99,7 @@ public partial class ExpressionParserTests
     }
 
     [Fact]
-    public void Where_BitwiseOperator_On_Nullable()
+    public void Parse_BitwiseOperator_On_NullableV2()
     {
         // Arrange
         var items = new[]
@@ -117,7 +118,7 @@ public partial class ExpressionParserTests
         result2.Should().Equal(items.Where(x => (x.NullableFlags & ExampleFlags.C) == ExampleFlags.C));
     }
 
-    [Theory]
+    [CulturedTheory("en-US")]
     [InlineData(typeof(int?), "it > 2.5", true, false)]
     [InlineData(typeof(int?), "2.5 < it", true, false)]
     [InlineData(typeof(int?), "it == 3.0", true, false)]
@@ -141,8 +142,8 @@ public partial class ExpressionParserTests
         resultWhenNull.Should().Be(expectedWhenNull);
     }
 
-    [Fact]
-    public void Where_NullableInteger_And_Double()
+    [CulturedFact("en-US")]
+    public void Parse_NullableInteger_And_Double()
     {
         // Arrange
         var items = new int?[] { 4, 5, null }.AsQueryable();
