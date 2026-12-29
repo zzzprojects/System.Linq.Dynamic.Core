@@ -38,7 +38,7 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
     /// </summary>
     /// <param name="config">The parsing configuration.</param>
     /// <param name="cacheCustomTypes">Defines whether to cache the CustomTypes (including extension methods) which are found in the Application Domain. Default set to 'true'.</param>
-    public DefaultDynamicLinqCustomTypeProvider(ParsingConfig config, bool cacheCustomTypes = true) : this(config, new List<Type>(), cacheCustomTypes)
+    public DefaultDynamicLinqCustomTypeProvider(ParsingConfig config, bool cacheCustomTypes = true) : this(config, [], cacheCustomTypes)
     {
     }
 
@@ -87,7 +87,7 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
     {
         Check.NotEmpty(typeName);
 
-        IEnumerable<Assembly> assemblies = _assemblyHelper.GetAssemblies();
+        var assemblies = _assemblyHelper.GetAssemblies();
         return ResolveType(assemblies, typeName);
     }
 

@@ -26,13 +26,29 @@ public class DefaultDynamicLinqCustomTypeProviderTests
     }
 
     [Fact]
+    public void DefaultDynamicLinqCustomTypeProvider_ResolveType_NotFound_ReturnsNull()
+    {
+        // Act
+        var type1 = _sut.ResolveType("this_is_not_found");
+        var type2 = _sut.ResolveType("this_is_also_not_found");
+        var type3 = _sut.ResolveType("this_is_still_not_found");
+
+        // Assert
+        type1.Should().BeNull();
+        type2.Should().BeNull();
+        type3.Should().BeNull();
+    }
+
+    [Fact]
     public void DefaultDynamicLinqCustomTypeProvider_ResolveSystemType()
     {
         // Act
-        var type = _sut.ResolveType(typeof(DirectoryInfo).FullName!);
+        var type1 = _sut.ResolveType(typeof(DirectoryInfo).FullName!);
+        var type2 = _sut.ResolveType(typeof(DirectoryInfo).FullName!);
 
         // Assert
-        type.Should().Be(typeof(DirectoryInfo));
+        type1.Should().Be(typeof(DirectoryInfo));
+        type2.Should().Be(typeof(DirectoryInfo));
     }
 
     [Fact]
@@ -162,17 +178,7 @@ public class DefaultDynamicLinqCustomTypeProviderTests
     }
 
     [Fact]
-    public void DefaultDynamicLinqCustomTypeProvider_ResolveType_UnknownReturnsNull()
-    {
-        // Act
-        var result = _sut.ResolveType("dummyStefTestAbc");
-
-        // Assert
-        result.Should().BeNull();
-    }
-
-    [Fact]
-    public void DefaultDynamicLinqCustomTypeProvider_ResolveType_DefinedReturnsType()
+    public void DefaultDynamicLinqCustomTypeProvider_ResolveType_Defined_ReturnsType()
     {
         // Act
         var result = _sut.ResolveType(typeof(DefaultDynamicLinqCustomTypeProviderTests).FullName!);
