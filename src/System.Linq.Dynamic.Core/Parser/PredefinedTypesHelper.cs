@@ -112,7 +112,13 @@ internal static class PredefinedTypesHelper
             return true;
         }
 
-        return config.CustomTypeProvider != null &&
-               (config.CustomTypeProvider.GetCustomTypes().Contains(type) || config.CustomTypeProvider.GetCustomTypes().Contains(nonNullableType));
+        var provider = config.CustomTypeProvider;
+        if (provider == null)
+        {
+            return false;
+        }
+
+        var customTypes = provider.GetCustomTypes();
+        return customTypes.Contains(type) || customTypes.Contains(nonNullableType);
     }
 }

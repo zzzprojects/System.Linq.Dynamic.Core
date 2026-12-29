@@ -130,13 +130,14 @@ internal class MethodFinder
         }
 #endif
 
-        if (instance != null && _parsingConfig.CustomTypeProvider != null)
+        if (type != null && instance != null && _parsingConfig.CustomTypeProvider is { } provider)
         {
             // Try to solve with registered extension methods from this type and all base types
             var methods = new List<MethodInfo>();
+            var extensionMethods = provider.GetExtensionMethods();
             foreach (var t in SelfAndBaseTypes(type))
             {
-                if (_parsingConfig.CustomTypeProvider.GetExtensionMethods().TryGetValue(t, out var extensionMethodsOfType))
+                if (extensionMethods.TryGetValue(t, out var extensionMethodsOfType))
                 {
                     methods.AddRange(extensionMethodsOfType.Where(m => m.Name.Equals(methodName, StringComparison.OrdinalIgnoreCase)));
                 }
