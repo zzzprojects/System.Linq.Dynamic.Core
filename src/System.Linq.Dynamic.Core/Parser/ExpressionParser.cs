@@ -2040,7 +2040,9 @@ public class ExpressionParser
 
                 case 1:
                     var method = (MethodInfo)methodBase!;
-                    if (!PredefinedTypesHelper.IsPredefinedType(_parsingConfig, method.DeclaringType!) && !PredefinedMethodsHelper.IsPredefinedMethod(_parsingConfig, method))
+                    // Check explicitly allowed methods first to avoid unnecessary custom-type discovery.
+                    // When allowed methods returns true, the && short-circuits, so the custom-type lookup is skipped.
+                    if (!PredefinedMethodsHelper.IsPredefinedMethod(_parsingConfig, method) && !PredefinedTypesHelper.IsPredefinedType(_parsingConfig, method.DeclaringType!))
                     {
                         throw ParseError(errorPos, Res.MethodIsInaccessible, id, TypeHelper.GetTypeName(method.DeclaringType!));
                     }

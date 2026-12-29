@@ -16,6 +16,7 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
 {
     private static readonly object CustomTypeDiscoveryLock = new();
     private readonly object _customTypesLock = new();
+    private readonly object _extensionMethodsLock = new();
     private readonly IAssemblyHelper _assemblyHelper;
     private readonly bool _cacheCustomTypes;
 
@@ -72,12 +73,10 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
     {
         if (_cacheCustomTypes)
         {
-            if (_cachedExtensionMethods == null)
+            lock (_extensionMethodsLock)
             {
-                _cachedExtensionMethods = GetExtensionMethodsInternal();
+                return _cachedExtensionMethods ??= GetExtensionMethodsInternal();
             }
-
-            return _cachedExtensionMethods;
         }
 
         return GetExtensionMethodsInternal();

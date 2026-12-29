@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq.Dynamic.Core.Validation;
 using System.Linq.Expressions;
+using System.Threading;
 using AnyOfTypes;
 
 namespace System.Linq.Dynamic.Core.Parser;
@@ -32,7 +33,7 @@ internal class KeywordsHelper : IKeywordsHelper
     private static readonly Dictionary<string, Type> PreDefinedTypeMapping = [];
 
     // Custom DefinedTypes are not IgnoreCase
-    private readonly Dictionary<string, Type> _customTypeMapping = [];
+    private readonly Lazy<Dictionary<string, Type>> _customTypeMapping;
 
     static KeywordsHelper()
     {
@@ -73,15 +74,27 @@ internal class KeywordsHelper : IKeywordsHelper
             _mappings.Add(KEYWORD_ROOT, KEYWORD_ROOT);
         }
 
-        // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-        if (config.CustomTypeProvider != null)
+#if NET35
+        _customTypeMapping = new Lazy<Dictionary<string, Type>>(CreateCustomTypeMapping);
+#else
+        _customTypeMapping = new Lazy<Dictionary<string, Type>>(CreateCustomTypeMapping, LazyThreadSafetyMode.PublicationOnly);
+#endif
+    }
+
+    private Dictionary<string, Type> CreateCustomTypeMapping()
+    {
+        Dictionary<string, Type> mapping = [];
+        var provider = _config.CustomTypeProvider;
+        if (provider != null)
         {
-            foreach (var type in config.CustomTypeProvider.GetCustomTypes())
+            foreach (var type in provider.GetCustomTypes())
             {
-                _customTypeMapping[type.FullName!] = type;
-                _customTypeMapping[type.Name] = type;
+                mapping[type.FullName!] = type;
+                mapping[type.Name] = type;
             }
         }
+
+        return mapping;
     }
 
     public bool IsItOrRootOrParent(AnyOf<string, Expression, Type> value)
@@ -125,7 +138,7 @@ internal class KeywordsHelper : IKeywordsHelper
         }
 
         // 5. Try to get as custom type
-        if (_customTypeMapping.TryGetValue(text, out var customType))
+        if (_customTypeMapping.Value.TryGetValue(text, out var customType))
         {
             value = customType;
             return true;
