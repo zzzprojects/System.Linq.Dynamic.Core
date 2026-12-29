@@ -14,6 +14,8 @@ namespace System.Linq.Dynamic.Core.CustomTypeProviders;
 /// </summary>
 public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTypeProvider, IDynamicLinqCustomTypeProvider
 {
+    private static readonly object CustomTypeDiscoveryLock = new();
+    private readonly object _customTypesLock = new();
     private readonly IAssemblyHelper _assemblyHelper;
     private readonly bool _cacheCustomTypes;
 
@@ -56,12 +58,10 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
     {
         if (_cacheCustomTypes)
         {
-            if (_cachedCustomTypes == null)
+            lock (_customTypesLock)
             {
-                _cachedCustomTypes = GetCustomTypesInternal();
+                return _cachedCustomTypes ??= GetCustomTypesInternal();
             }
-
-            return _cachedCustomTypes;
         }
 
         return GetCustomTypesInternal();
@@ -97,15 +97,18 @@ public class DefaultDynamicLinqCustomTypeProvider : AbstractDynamicLinqCustomTyp
     {
         Check.NotEmpty(simpleTypeName);
 
-        IEnumerable<Assembly> assemblies = _assemblyHelper.GetAssemblies();
+        var assemblies = _assemblyHelper.GetAssemblies();
         return ResolveTypeBySimpleName(assemblies, simpleTypeName);
     }
 
     private HashSet<Type> GetCustomTypesInternal()
     {
-        IEnumerable<Assembly> assemblies = _assemblyHelper.GetAssemblies();
-        var types = FindTypesMarkedWithDynamicLinqTypeAttribute(assemblies).Union(AdditionalTypes);
-        return new HashSet<Type>(types);
+        lock (CustomTypeDiscoveryLock)
+        {
+            var assemblies = _assemblyHelper.GetAssemblies();
+            var types = FindTypesMarkedWithDynamicLinqTypeAttribute(assemblies).Union(AdditionalTypes);
+            return [with(types)];
+        }
     }
 
     private Dictionary<Type, List<MethodInfo>> GetExtensionMethodsInternal()
