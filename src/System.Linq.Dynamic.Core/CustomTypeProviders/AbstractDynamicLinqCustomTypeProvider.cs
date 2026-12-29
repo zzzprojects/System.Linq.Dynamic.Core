@@ -50,8 +50,40 @@ public abstract class AbstractDynamicLinqCustomTypeProvider
         Check.NotNull(assemblies);
         Check.NotEmpty(typeName);
 
-        var types = FindTypesMarkedWithDynamicLinqTypeAttribute(assemblies).Union(AdditionalTypes);
-        return types.FirstOrDefault(t => t.FullName == typeName);
+        foreach (var assembly in assemblies)
+        {
+#if !NET35
+            if (assembly.IsDynamic)
+            {
+                continue;
+            }
+#endif
+
+#if !NETSTANDARD && !NET5_0_OR_GREATER
+            if (assembly.GlobalAssemblyCache)
+            {
+                continue;
+            }
+#endif
+            try
+            {
+                var type = assembly.GetType(typeName);
+                if (type != null && type.GetTypeInfo().Assembly == assembly && type.FullName == typeName &&
+#if NETSTANDARD
+                    type.GetTypeInfo().IsVisible &&
+#endif
+                    type.GetTypeInfo().IsDefined(typeof(DynamicLinqTypeAttribute), false))
+                {
+                    return type;
+                }
+            }
+            catch
+            {
+                // Ignore exception.
+            }
+        }
+
+        return AdditionalTypes.FirstOrDefault(t => t.FullName == typeName);
     }
 
     /// <summary>
@@ -79,7 +111,7 @@ public abstract class AbstractDynamicLinqCustomTypeProvider
     /// </summary>
     /// <param name="assemblies">The assemblies to process.</param>
     /// <returns>Array of <see cref="Type" /></returns>
-    protected Type[] GetAssemblyTypesWithDynamicLinqTypeAttribute(IEnumerable<Assembly> assemblies)
+    protected static Type[] GetAssemblyTypesWithDynamicLinqTypeAttribute(IEnumerable<Assembly> assemblies)
     {
         Check.NotNull(assemblies);
 
@@ -123,7 +155,7 @@ public abstract class AbstractDynamicLinqCustomTypeProvider
     /// </summary>
     /// <param name="assemblies">The assemblies to process.</param>
     /// <returns>Array of <see cref="Type" /></returns>
-    protected Type[] GetAssemblyTypesWithDynamicLinqTypeAttribute(IEnumerable<Assembly> assemblies)
+    protected static Type[] GetAssemblyTypesWithDynamicLinqTypeAttribute(IEnumerable<Assembly> assemblies)
     {
         Check.NotNull(assemblies);
 
